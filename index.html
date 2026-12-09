@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Tails | Puppy Adoption</title>
+  <meta name="description" content="Find your perfect companion. Discover Whippet and Italian Greyhound puppies looking for loving homes.">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; color: #292929; background: #fffaf5; }
+    header { padding: 20px 7%; display: flex; justify-content: space-between; align-items: center; background: white; }
+    .logo { font-size: 23px; font-weight: bold; color: #8b563d; }
+    nav a { margin-left: 18px; color: #444; text-decoration: none; font-size: 14px; }
+    .hero { padding: 75px 7%; text-align: center; background: #f3e4d8; }
+    .hero h1 { font-size: clamp(32px, 6vw, 52px); margin-bottom: 18px; color: #65432f; }
+    .hero p { max-width: 600px; margin: auto; line-height: 1.7; }
+    .hero a { display: inline-block; margin-top: 25px; padding: 14px 25px; background: #8b563d; color: white; border-radius: 7px; text-decoration: none; }
+    section { padding: 55px 7%; }
+    h2 { text-align: center; margin-bottom: 15px; color: #65432f; font-size: 30px; }
+    .intro { text-align: center; line-height: 1.7; margin-bottom: 30px; }
+    #puppies { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 22px; }
+    .puppy { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 14px #00000012; }
+    .puppy img { width: 100%; height: 220px; object-fit: cover; background: #eee; }
+    .details { padding: 18px; }
+    .details h3 { color: #65432f; margin-bottom: 9px; }
+    .details p { margin: 7px 0; font-size: 14px; }
+    .status { color: #38744a; font-weight: bold; }
+    .contact { background: #f3e4d8; text-align: center; line-height: 1.8; }
+    footer { background: #65432f; color: white; padding: 25px; text-align: center; font-size: 13px; }
+    @media(max-width:600px) { header { flex-direction: column; gap: 15px; } nav a { margin: 0 8px; } }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Happy Tails</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#available">Puppies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>Find Your New Best Friend</h1>
+      <p>Discover beautiful Whippet and Italian Greyhound puppies waiting for loving, responsible homes.</p>
+      <a href="#available">Meet Our Puppies</a>
+    </section>
+
+    <section id="available">
+      <h2>Meet Our Puppies</h2>
+      <p class="intro">Every puppy deserves a safe, caring and loving home.</p>
+      <div id="puppies">
+        <p>Loading available puppies...</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Interested in Adoption?</h2>
+      <p>Contact us to learn more about our puppies and the adoption process.</p>
+      <p>Please ask us about each puppy's health records, vaccinations and care needs.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Happy Tails Puppy Adoption. All rights reserved.
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBoevm-A9bLXbDdeBUOBUy-Oqpa26MtOFI",
+      authDomain: "puppy-adoption-website-e9dc8.firebaseapp.com",
+      projectId: "puppy-adoption-website-e9dc8",
+      storageBucket: "puppy-adoption-website-e9dc8.firebasestorage.app",
+      messagingSenderId: "327382405780",
+      appId: "1:327382405780:web:c7186a70045fa42d44da81",
+      measurementId: "G-1NJLKD8345"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const puppyContainer = document.getElementById("puppies");
+
+    async function loadPuppies() {
+      try {
+        const snapshot = await getDocs(collection(db, "puppies"));
+        puppyContainer.innerHTML = "";
+
+        if (snapshot.empty) {
+          puppyContainer.innerHTML = "<p>No puppies are listed yet. Please check back soon.</p>";
+          return;
+        }
+
+        snapshot.forEach((doc) => {
+          const puppy = doc.data();
+
+          if (puppy.status && puppy.status.toLowerCase() !== "available") return;
+
+          const card = document.createElement("article");
+          card.className = "puppy";
+
+          const photo = document.createElement("img");
+          photo.src = puppy.imageUrl || "https://placehold.co/600x400?text=Puppy";
+          photo.alt = puppy.name || "Puppy";
+          photo.onerror = () => {
+            photo.src = "https://placehold.co/600x400?text=Puppy";
+          };
+
+          const details = document.createElement("div");
+          details.className = "details";
+
+          const name = document.createElement("h3");
+          name.textContent = puppy.name || "Puppy";
+
+          const breed = document.createElement("p");
+          breed.textContent = "Breed: " + (puppy.breed || "Not specified");
+
+          const age = document.createElement("p");
+          age.textContent = "Age: " + (puppy.age || "Not specified");
+
+          const gender = document.createElement("p");
+          gender.textContent = "Gender: " + (puppy.gender || "Not specified");
+
+          const status = document.createElement("p");
+          status.className = "status";
+          status.textContent = puppy.status || "Available";
+
+          const description = document.createElement("p");
+          description.textContent = puppy.description || "";
+
+          details.append(name, breed, age, gender, status, description);
+          card.append(photo, details);
+          puppyContainer.appendChild(card);
+        });
+      } catch (error) {
+        console.error(error);
+        puppyContainer.textContent = "Puppies could not be loaded yet. Database permissions may need configuring.";
+      }
+    }
+
+    loadPuppies();
+  </script>
+</body>
+</html>
