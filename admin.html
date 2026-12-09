@@ -1,1 +1,226 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Happy Tails</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fffaf5;margin:0;color:#333}
+header{background:#65432f;color:white;padding:22px;text-align:center}
+main{max-width:650px;margin:30px auto;padding:20px}
+.panel{background:white;padding:24px;border-radius:12px;box-shadow:0 3px 15px #0001}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;border:1px solid #ddd;border-radius:6px}
+button{background:#8b563d;color:white;border:0;padding:13px 20px;border-radius:6px;cursor:pointer}
+button:disabled{opacity:.6}
+.hidden{display:none}
+#message{margin:15px 0;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<h1>Happy Tails Admin</h1>
+<p>Manage your puppy listings</p>
+</header>
+
+<main>
+<section class="panel" id="loginPanel">
+<h2>Administrator Login</h2>
+<form id="loginForm">
+<label>Email address</label>
+<input id="email" type="email" required>
+<label>Password</label>
+<input id="password" type="password" required>
+<button type="submit">Log In</button>
+</form>
+</section>
+
+<section class="panel hidden" id="adminPanel">
+<h2>Add a Puppy</h2>
+<form id="puppyForm">
+<label>Puppy's name</label>
+<input id="name" required>
+
+<label>Breed</label>
+<select id="breed" required>
+<option value="">Choose breed</option>
+<option>Whippet</option>
+<option>Italian Greyhound</option>
+</select>
+
+<label>Age</label>
+<input id="age" placeholder="Example: 10 weeks" required>
+
+<label>Gender</label>
+<select id="gender" required>
+<option value="">Choose gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<label>Adoption status</label>
+<select id="status">
+<option>Available</option>
+<option>Adopted</option>
+</select>
+
+<label>Adoption fee (USD)</label>
+<input id="fee" type="number" min="0" step="0.01">
+
+<label>Description</label>
+<textarea id="description" rows="4"></textarea>
+
+<label>Puppy photo</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+
+<button id="saveButton" type="submit">Upload and Save Puppy</button>
+</form>
+<button id="logoutButton" type="button">Log Out</button>
+</section>
+
+<div id="message" role="status"></div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import {
+ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+import {
+ getFirestore, collection, addDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBoevm-A9bLXbDdeBUOBUy-Oqpa26MtOFI",
+ authDomain: "puppy-adoption-website-e9dc8.firebaseapp.com",
+ projectId: "puppy-adoption-website-e9dc8",
+ storageBucket: "puppy-adoption-website-e9dc8.firebasestorage.app",
+ messagingSenderId: "327382405780",
+ appId: "1:327382405780:web:c7186a70045fa42d44da81",
+ measurementId: "G-1NJLKD8345"
+};
+
+// Use the same admin email entered in your Firestore rules.
+const ADMIN_EMAIL = "itzbackpass@gmail.com";
+
+// Cloudinary settings
+const CLOUD_NAME = "h8b6zfsh";
+const UPLOAD_PRESET = "puppy-website-uploads";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginPanel = document.getElementById("loginPanel");
+const adminPanel = document.getElementById("adminPanel");
+const message = document.getElementById("message");
+const saveButton = document.getElementById("saveButton");
+
+function showMessage(text, error = false) {
+ message.textContent = text;
+ message.style.color = error ? "#b00020" : "#287342";
+}
+
+onAuthStateChanged(auth, user => {
+ if (user && user.email === ADMIN_EMAIL) {
+   loginPanel.classList.add("hidden");
+   adminPanel.classList.remove("hidden");
+   showMessage("Welcome, administrator.");
+ } else {
+   adminPanel.classList.add("hidden");
+   loginPanel.classList.remove("hidden");
+   if (user) signOut(auth);
+ }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ showMessage("Signing in...");
+ try {
+   const email = document.getElementById("email").value.trim();
+   if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+     throw new Error("This email is not authorized as administrator.");
+   }
+   await signInWithEmailAndPassword(
+     auth, email, document.getElementById("password").value
+   );
+   showMessage("Login successful.");
+ } catch (error) {
+   showMessage(error.message, true);
+ }
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+ await signOut(auth);
+ showMessage("You have logged out.");
+});
+
+document.getElementById("puppyForm").addEventListener("submit", async e => {
+ e.preventDefault();
+
+ const user = auth.currentUser;
+ if (!user || user.email !== ADMIN_EMAIL) {
+   showMessage("Please log in with your administrator account.", true);
+   return;
+ }
+
+ const file = document.getElementById("photo").files[0];
+ if (!file) {
+   showMessage("Please select a puppy photo.", true);
+   return;
+ }
+
+ if (file.size > 5 * 1024 * 1024) {
+   showMessage("Please choose an image smaller than 5 MB.", true);
+   return;
+ }
+
+ if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+   showMessage("Please use a JPG, PNG or WebP image.", true);
+   return;
+ }
+
+ saveButton.disabled = true;
+ showMessage("Uploading puppy photo...");
+
+ try {
+   const formData = new FormData();
+   formData.append("file", file);
+   formData.append("upload_preset", UPLOAD_PRESET);
+
+   const response = await fetch(
+     `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+     { method: "POST", body: formData }
+   );
+
+   const uploadResult = await response.json();
+   if (!response.ok) throw new Error(uploadResult.error?.message || "Photo upload failed.");
+
+   showMessage("Photo uploaded. Saving puppy details...");
+
+   await addDoc(collection(db, "puppies"), {
+     name: document.getElementById("name").value.trim(),
+     breed: document.getElementById("breed").value,
+     age: document.getElementById("age").value.trim(),
+     gender: document.getElementById("gender").value,
+     status: document.getElementById("status").value,
+     adoptionFee: Number(document.getElementById("fee").value || 0),
+     currency: "USD",
+     description: document.getElementById("description").value.trim(),
+     imageUrl: uploadResult.secure_url,
+     createdAt: serverTimestamp()
+   });
+
+   showMessage("Puppy successfully added!");
+   document.getElementById("puppyForm").reset();
+
+ } catch (error) {
+   showMessage(error.message, true);
+ } finally {
+   saveButton.disabled = false;
+ }
+});
+</script>
+</body>
+</html>
+
