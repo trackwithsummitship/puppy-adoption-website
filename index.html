@@ -1,409 +1,410 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Happy Tails | Whippet & Italian Greyhound Puppies</title>
+<title>Happy Tails | Whippet & Italian Greyhound Puppies</title>
 
-  <meta name="description" content="Happy Tails specializes in Whippet and Italian Greyhound puppy adoption. Discover puppies looking for loving, responsible homes.">
+<meta name="description" content="Happy Tails specializes in Whippet and Italian Greyhound puppy adoption. Discover puppies looking for loving, responsible homes.">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
 
-    body {
-      font-family: Arial, sans-serif;
-      color: #292929;
-      background: #fffaf5;
-    }
+body{
+ font-family:Arial,sans-serif;
+ color:#292929;
+ background:#fffaf5;
+}
 
-    header {
-      padding: 20px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: white;
-    }
+header{
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:white;
+}
 
-    .logo {
-      font-size: 21px;
-      font-weight: bold;
-      color: #8b563d;
-    }
+.logo{
+ font-size:21px;
+ font-weight:bold;
+ color:#8b563d;
+}
 
-    nav a {
-      margin-left: 18px;
-      color: #444;
-      text-decoration: none;
-      font-size: 14px;
-    }
+nav a{
+ margin-left:18px;
+ color:#444;
+ text-decoration:none;
+ font-size:14px;
+}
 
-    .hero {
-      padding: 75px 7%;
-      text-align: center;
-      background: #f3e4d8;
-    }
+.hero{
+ padding:75px 7%;
+ text-align:center;
+ background:#f3e4d8;
+}
 
-    .hero h1 {
-      font-size: clamp(32px, 6vw, 52px);
-      margin-bottom: 18px;
-      color: #65432f;
-    }
+.hero h1{
+ font-size:clamp(32px,6vw,52px);
+ margin-bottom:18px;
+ color:#65432f;
+}
 
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      line-height: 1.8;
-    }
+.hero p{
+ max-width:650px;
+ margin:auto;
+ line-height:1.8;
+}
 
-    .hero a {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 14px 25px;
-      background: #8b563d;
-      color: white;
-      border-radius: 7px;
-      text-decoration: none;
-    }
+.hero a{
+ display:inline-block;
+ margin-top:25px;
+ padding:14px 25px;
+ background:#8b563d;
+ color:white;
+ border-radius:7px;
+ text-decoration:none;
+}
 
-    section {
-      padding: 55px 7%;
-    }
+section{padding:55px 7%}
 
-    h2 {
-      text-align: center;
-      margin-bottom: 15px;
-      color: #65432f;
-      font-size: 30px;
-    }
+h2{
+ text-align:center;
+ margin-bottom:15px;
+ color:#65432f;
+ font-size:30px;
+}
 
-    .intro {
-      text-align: center;
-      line-height: 1.7;
-      margin-bottom: 30px;
-    }
+.intro{
+ text-align:center;
+ line-height:1.7;
+ margin-bottom:30px;
+}
 
-    #puppies {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
-    }
+#puppies{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:22px;
+}
 
-    .puppy {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 3px 14px #00000012;
-    }
+.puppy{
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 3px 14px #00000012;
+}
 
-    .puppy img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      background: #eee;
-    }
+.puppy img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ background:#eee;
+}
 
-    .details {
-      padding: 18px;
-    }
+.details{padding:18px}
 
-    .details h3 {
-      color: #65432f;
-      margin-bottom: 9px;
-    }
+.details h3{
+ color:#65432f;
+ margin-bottom:9px;
+}
 
-    .details p {
-      margin: 7px 0;
-      font-size: 14px;
-      line-height: 1.5;
-    }
+.details p{
+ margin:7px 0;
+ font-size:14px;
+ line-height:1.5;
+}
 
-    .status {
-      color: #38744a;
-      font-weight: bold;
-    }
+.status{
+ display:inline-block;
+ padding:7px 12px;
+ border-radius:20px;
+ font-weight:bold;
+ font-size:13px;
+ margin:8px 0;
+ background:#e5f3e7;
+ color:#287342;
+}
 
-    .email-button {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 12px 18px;
-      background: #8b563d;
-      color: white;
-      text-decoration: none;
-      border-radius: 7px;
-      font-size: 14px;
-      font-weight: bold;
-    }
+.status.reserved{
+ background:#fff0d5;
+ color:#94600c;
+}
 
-    .email-button:hover,
-    .contact-button:hover {
-      background: #65432f;
-    }
+.status.adopted{
+ background:#eeeeee;
+ color:#555;
+}
 
-    .contact {
-      background: #f3e4d8;
-      text-align: center;
-      line-height: 1.8;
-    }
+.email-button{
+ display:inline-block;
+ margin-top:15px;
+ padding:12px 18px;
+ background:#8b563d;
+ color:white;
+ text-decoration:none;
+ border-radius:7px;
+ font-size:14px;
+ font-weight:bold;
+}
 
-    .contact p {
-      margin: 10px auto;
-      max-width: 650px;
-    }
+.email-button:hover,.contact-button:hover{
+ background:#65432f;
+}
 
-    .contact-button {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 14px 25px;
-      background: #8b563d;
-      color: white;
-      text-decoration: none;
-      border-radius: 7px;
-      font-weight: bold;
-    }
+.contact{
+ background:#f3e4d8;
+ text-align:center;
+ line-height:1.8;
+}
 
-    footer {
-      background: #65432f;
-      color: white;
-      padding: 25px;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.8;
-    }
+.contact p{
+ margin:10px auto;
+ max-width:650px;
+}
 
-    @media(max-width:600px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-      }
+.contact-button{
+ display:inline-block;
+ margin-top:20px;
+ padding:14px 25px;
+ background:#8b563d;
+ color:white;
+ text-decoration:none;
+ border-radius:7px;
+ font-weight:bold;
+}
 
-      nav a {
-        margin: 0 8px;
-      }
-    }
-  </style>
+footer{
+ background:#65432f;
+ color:white;
+ padding:25px;
+ text-align:center;
+ font-size:13px;
+ line-height:1.8;
+}
+
+@media(max-width:600px){
+ header{
+  flex-direction:column;
+  gap:15px;
+ }
+ nav a{margin:0 8px}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">Happy Tails | Whippet & Italian Greyhound</div>
+<header>
+<div class="logo">Happy Tails | Whippet & Italian Greyhound</div>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#available">Puppies</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<nav>
+<a href="#home">Home</a>
+<a href="#available">Puppies</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
 
-  <main>
+<main>
 
-    <section class="hero" id="home">
-      <h1>Find Your New Best Friend</h1>
+<section class="hero" id="home">
+<h1>Find Your New Best Friend</h1>
 
-      <p>
-        Welcome to Happy Tails, your place to discover beautiful
-        Whippet and Italian Greyhound puppies waiting for loving,
-        responsible homes.
-      </p>
+<p>
+Welcome to Happy Tails, your place to discover beautiful
+Whippet and Italian Greyhound puppies waiting for loving,
+responsible homes.
+</p>
 
-      <a href="#available">Meet Our Puppies</a>
-    </section>
+<a href="#available">Meet Our Puppies</a>
+</section>
 
-    <section id="available">
-      <h2>Meet Our Puppies</h2>
+<section id="available">
 
-      <p class="intro">
-        Every puppy deserves a safe, caring and loving home.
-        Discover our available Whippet and Italian Greyhound puppies.
-      </p>
+<h2>Meet Our Puppies</h2>
 
-      <div id="puppies">
-        <p>Loading available puppies...</p>
-      </div>
-    </section>
+<p class="intro">
+Every puppy deserves a safe, caring and loving home.
+Discover our Whippet and Italian Greyhound puppies.
+</p>
 
-    <section class="contact" id="contact">
+<div id="puppies">
+<p>Loading puppies...</p>
+</div>
 
-      <h2>Contact Us</h2>
+</section>
 
-      <p>
-        Interested in adopting one of our lovely puppies?
-      </p>
+<section class="contact" id="contact">
 
-      <p>
-        We would love to hear from you! Contact us for more
-        information about puppy availability, adoption requirements
-        and care.
-      </p>
+<h2>Contact Us</h2>
 
-      <p>
-        Please ask us about health records, vaccinations
-        and each puppy's individual needs.
-      </p>
+<p>Interested in adopting one of our lovely puppies?</p>
 
-      <a
-        href="mailto:YOUR_EMAIL_HERE?subject=Happy%20Tails%20Enquiry"
-        class="contact-button">
-        Contact Us
-      </a>
+<p>
+We would love to hear from you! Contact us for more
+information about puppy availability, adoption requirements
+and care.
+</p>
 
-    </section>
+<p>
+Please ask us about health records, vaccinations
+and each puppy's individual needs.
+</p>
 
-  </main>
+<a
+href="mailto:YOUR_EMAIL_HERE?subject=Happy%20Tails%20Enquiry"
+class="contact-button">
+Contact Us
+</a>
 
-  <footer>
-    <p>
-      © 2026 Happy Tails – Whippet & Italian Greyhound Adoption.
-      All rights reserved.
-    </p>
-  </footer>
+</section>
 
-  <script type="module">
+</main>
 
-    import {
-      initializeApp
-    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+<footer>
+<p>
+© 2026 Happy Tails – Whippet & Italian Greyhound Adoption.
+All rights reserved.
+</p>
+</footer>
 
-    import {
-      getFirestore,
-      collection,
-      getDocs
-    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+<script type="module">
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBoevm-A9bLXbDdeBUOBUy-Oqpa26MtOFI",
-      authDomain: "puppy-adoption-website-e9dc8.firebaseapp.com",
-      projectId: "puppy-adoption-website-e9dc8",
-      storageBucket: "puppy-adoption-website-e9dc8.firebasestorage.app",
-      messagingSenderId: "327382405780",
-      appId: "1:327382405780:web:c7186a70045fa42d44da81",
-      measurementId: "G-1NJLKD8345"
-    };
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+import {
+getFirestore,
+collection,
+onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-    const puppyContainer =
-      document.getElementById("puppies");
+const firebaseConfig = {
+apiKey: "AIzaSyBoevm-A9LbxbDdeBUOBUy-Oqpa26MtOFI",
+authDomain: "puppy-adoption-website-e9dc8.firebaseapp.com",
+projectId: "puppy-adoption-website-e9dc8",
+storageBucket: "puppy-adoption-website-e9dc8.firebasestorage.app",
+messagingSenderId: "327382405780",
+appId: "1:327382405780:web:c7186a70045fa42d44da81",
+measurementId: "G-1NJLKD8345"
+};
 
-    async function loadPuppies() {
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-      try {
+const puppyContainer =
+document.getElementById("puppies");
 
-        const snapshot =
-          await getDocs(collection(db, "puppies"));
+function loadPuppies(){
 
-        puppyContainer.innerHTML = "";
+onSnapshot(
+collection(db,"puppies"),
 
-        if (snapshot.empty) {
+snapshot=>{
 
-          puppyContainer.innerHTML =
-            "<p>No puppies are listed yet. Please check back soon.</p>";
+puppyContainer.replaceChildren();
 
-          return;
-        }
+if(snapshot.empty){
 
-        snapshot.forEach((doc) => {
+puppyContainer.textContent =
+"No puppies are listed yet. Please check back soon.";
 
-          const puppy = doc.data();
+return;
+}
 
-          if (
-            puppy.status &&
-            puppy.status.toLowerCase() !== "available"
-          ) return;
+snapshot.forEach(puppyDoc=>{
 
-          const card = document.createElement("article");
-          card.className = "puppy";
+const puppy = puppyDoc.data();
 
-          const photo = document.createElement("img");
+const card = document.createElement("article");
+card.className = "puppy";
 
-          photo.src =
-            puppy.imageUrl ||
-            "https://placehold.co/600x400?text=Puppy";
+const photo = document.createElement("img");
 
-          photo.alt = puppy.name || "Puppy";
+photo.src =
+puppy.imageUrl ||
+"https://placehold.co/600x400?text=Puppy";
 
-          photo.onerror = () => {
-            photo.src =
-              "https://placehold.co/600x400?text=Puppy";
-          };
+photo.alt = puppy.name || "Puppy";
 
-          const details = document.createElement("div");
-          details.className = "details";
+photo.onerror=()=>{
+photo.src="https://placehold.co/600x400?text=Puppy";
+};
 
-          const name = document.createElement("h3");
-          name.textContent = puppy.name || "Puppy";
+const details = document.createElement("div");
+details.className="details";
 
-          const breed = document.createElement("p");
-          breed.textContent =
-            "Breed: " + (puppy.breed || "Not specified");
+const name = document.createElement("h3");
+name.textContent=puppy.name || "Puppy";
 
-          const age = document.createElement("p");
-          age.textContent =
-            "Age: " + (puppy.age || "Not specified");
+const breed=document.createElement("p");
+breed.textContent="Breed: "+(puppy.breed || "Not specified");
 
-          const gender = document.createElement("p");
-          gender.textContent =
-            "Gender: " + (puppy.gender || "Not specified");
+const age=document.createElement("p");
+age.textContent="Age: "+(puppy.age || "Not specified");
 
-          const status = document.createElement("p");
-          status.className = "status";
-          status.textContent =
-            puppy.status || "Available";
+const gender=document.createElement("p");
+gender.textContent="Gender: "+(puppy.gender || "Not specified");
 
-          const description = document.createElement("p");
-          description.textContent =
-            puppy.description || "";
+const status=document.createElement("span");
 
-          const emailButton = document.createElement("a");
+const puppyStatus =
+["Available","Reserved","Adopted"].includes(puppy.status)
+? puppy.status
+: "Available";
 
-          emailButton.href =
-            "mailto:YOUR_EMAIL_HERE?subject=" +
-            encodeURIComponent(
-              "Enquiry about " + (puppy.name || "a puppy")
-            );
+status.className="status "+puppyStatus.toLowerCase();
+status.textContent=puppyStatus;
 
-          emailButton.textContent =
-            "Email About This Puppy";
+const description=document.createElement("p");
+description.textContent=puppy.description || "";
 
-          emailButton.className = "email-button";
+const fee=document.createElement("p");
+fee.textContent=
+"Adoption fee: $"+Number(puppy.adoptionFee || 0).toFixed(2);
 
-          details.append(
-            name,
-            breed,
-            age,
-            gender,
-            status,
-            description,
-            emailButton
-          );
+const emailButton=document.createElement("a");
 
-          card.append(photo, details);
+emailButton.href=
+"mailto:YOUR_EMAIL_HERE?subject="+
+encodeURIComponent("Enquiry about "+(puppy.name || "a puppy"));
 
-          puppyContainer.appendChild(card);
+emailButton.textContent="Email About This Puppy";
+emailButton.className="email-button";
 
-        });
+details.append(
+name,
+breed,
+age,
+gender,
+status,
+description,
+fee,
+emailButton
+);
 
-      } catch (error) {
+card.append(photo,details);
+puppyContainer.appendChild(card);
 
-        console.error(error);
+});
 
-        puppyContainer.textContent =
-          "Puppies could not be loaded yet. Database permissions may need configuring.";
+},
 
-      }
+error=>{
 
-    }
+console.error(error);
 
-    loadPuppies();
+puppyContainer.textContent =
+"Puppies could not be loaded. Please try again later.";
 
-  </script>
+}
+);
+
+}
+
+loadPuppies();
+
+</script>
 
 </body>
 </html>
