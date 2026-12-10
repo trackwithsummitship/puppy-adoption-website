@@ -27,6 +27,21 @@
     .details h3 { color: #65432f; margin-bottom: 9px; }
     .details p { margin: 7px 0; font-size: 14px; }
     .status { color: #38744a; font-weight: bold; }
+
+    .email-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 18px;
+      background: #8b563d;
+      color: white;
+      text-decoration: none;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .email-button:hover { background: #65432f; }
+
     .contact { background: #f3e4d8; text-align: center; line-height: 1.8; }
     footer { background: #65432f; color: white; padding: 25px; text-align: center; font-size: 13px; }
     @media(max-width:600px) { header { flex-direction: column; gap: 15px; } nav a { margin: 0 8px; } }
@@ -135,7 +150,13 @@
           const description = document.createElement("p");
           description.textContent = puppy.description || "";
 
-          details.append(name, breed, age, gender, status, description);
+          const emailButton = document.createElement("a");
+          emailButton.href = "mailto:YOUR_EMAIL_HERE?subject=" +
+            encodeURIComponent("Enquiry about " + (puppy.name || "a puppy"));
+          emailButton.textContent = "Email About This Puppy";
+          emailButton.className = "email-button";
+
+          details.append(name, breed, age, gender, status, description, emailButton);
           card.append(photo, details);
           puppyContainer.appendChild(card);
         });
