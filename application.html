@@ -3,408 +3,302 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adoption Application | Happy Tails</title>
-<meta name="description" content="Apply to adopt a Whippet or Italian Greyhound from Happy Tails.">
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f7fc;
-  color: #263445;
-}
-
-header {
-  background: #174d83;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-}
-
-header h1 {
-  margin: 0 0 8px;
-  font-size: 27px;
-}
-
-header p {
-  margin: 0;
-  font-size: 14px;
-}
-
-nav {
-  background: white;
-  padding: 14px;
-  text-align: center;
-  border-bottom: 1px solid #dce5ef;
-}
-
-nav a {
-  color: #174d83;
-  text-decoration: none;
-  font-weight: bold;
-  margin: 0 12px;
-}
-
-.container {
-  max-width: 760px;
-  margin: 30px auto;
-  padding: 0 15px;
-}
-
-.form-card {
-  background: white;
-  padding: 28px;
-  border-radius: 12px;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
-}
-
-h2 {
-  color: #174d83;
-  margin-top: 0;
-}
-
-.intro {
-  line-height: 1.6;
-  color: #5c6875;
-  margin-bottom: 25px;
-}
-
-.section-title {
-  color: #174d83;
-  font-size: 18px;
-  margin: 28px 0 15px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid #dce5ef;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 16px 0 7px;
-  font-size: 14px;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd6e2;
-  border-radius: 7px;
-  font-size: 15px;
-  background: white;
-}
-
-textarea {
-  min-height: 105px;
-  resize: vertical;
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: 2px solid #8bb8e5;
-  border-color: #174d83;
-}
-
-.checkbox-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 20px;
-  line-height: 1.5;
-}
-
-.checkbox-row input {
-  width: auto;
-  margin-top: 4px;
-}
-
-button {
-  width: 100%;
-  background: #174d83;
-  color: white;
-  padding: 15px;
-  border: none;
-  border-radius: 7px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 25px;
-}
-
-button:hover {
-  background: #103b68;
-}
-
-.small-note {
-  font-size: 13px;
-  color: #697887;
-  line-height: 1.5;
-  margin-top: 18px;
-}
-
-#successMessage {
-  display: none;
-  background: #e8f5ec;
-  color: #21643a;
-  border: 1px solid #b8dfc3;
-  border-radius: 9px;
-  padding: 22px;
-  line-height: 1.6;
-}
-
-footer {
-  text-align: center;
-  padding: 25px 12px;
-  color: #667788;
-  font-size: 13px;
-}
-
-@media(max-width:600px) {
-  .form-card {
-    padding: 20px 16px;
-  }
-
-  header h1 {
-    font-size: 23px;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#263445}
+header{background:#174d83;color:white;text-align:center;padding:28px 15px}
+header h1{margin:0 0 8px}
+nav{background:white;text-align:center;padding:14px;border-bottom:1px solid #ddd}
+nav a{color:#174d83;text-decoration:none;font-weight:bold;margin:0 10px}
+.container{max-width:760px;margin:28px auto;padding:0 14px}
+.card{background:white;padding:26px;border-radius:12px;box-shadow:0 4px 18px #0001}
+h2,h3{color:#174d83}
+.intro{line-height:1.6;color:#596979}
+.section{margin-top:26px;padding-bottom:8px;border-bottom:1px solid #dce5ef}
+label{display:block;font-weight:bold;margin:15px 0 7px;font-size:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd6e2;border-radius:7px;font-size:15px;background:white}
+textarea{min-height:95px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #8bb8e5}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:17px 0;line-height:1.5}
+.agree input{width:auto;margin-top:4px}
+button{width:100%;background:#174d83;color:white;border:0;padding:15px;border-radius:7px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:18px}
+button:disabled{opacity:.6;cursor:not-allowed}
+#message{display:none;padding:16px;border-radius:8px;margin:15px 0;line-height:1.5}
+.success{display:none;background:#e8f5ec;color:#21643a;padding:22px;border-radius:9px}
+.note{font-size:13px;color:#697887;line-height:1.5}
+footer{text-align:center;padding:25px;color:#667788;font-size:13px}
+@media(max-width:600px){.card{padding:19px 15px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>Happy Tails</h1>
-  <p>Whippet & Italian Greyhound Adoption</p>
+<h1>Happy Tails</h1>
+<p>Whippet & Italian Greyhound Adoption</p>
 </header>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="index.html#puppies">Available Dogs</a>
-  <a href="index.html#contact">Contact Us</a>
+<a href="index.html">Home</a>
+<a href="index.html#puppies">Available Dogs</a>
+<a href="index.html#contact">Contact Us</a>
 </nav>
 
 <div class="container">
-<div class="form-card">
+<div class="card">
 
-<div id="applicationContent">
-
+<div id="formArea">
 <h2>Adoption Application</h2>
-
 <p class="intro">
-Thank you for considering adopting through Happy Tails.
+Thank you for considering adoption through Happy Tails.
 Please complete this application so we can learn more about
-you, your household, and the loving home you can provide.
+you and the home you can provide.
 </p>
 
-<form name="adoption-application"
-      method="POST"
-      action="/application.html?submitted=true"
-      data-netlify="true"
-      netlify-honeypot="bot-field">
+<div id="message" role="status"></div>
 
-<input type="hidden" name="form-name" value="adoption-application">
+<form id="adoptionForm">
 
-<p style="display:none;">
-<label>Leave this field empty:
-<input name="bot-field">
-</label>
-</p>
-
-<h3 class="section-title">1. Applicant Information</h3>
+<h3 class="section">1. Applicant Information</h3>
 
 <label>Full Name *</label>
-<input type="text" name="full-name" required>
+<input name="fullName" required maxlength="120">
 
 <label>Email Address *</label>
-<input type="email" name="email" required>
+<input name="email" type="email" required maxlength="160">
 
 <label>Phone Number *</label>
-<input type="tel" name="phone" required>
+<input name="phone" type="tel" required maxlength="40">
 
 <label>City *</label>
-<input type="text" name="city" required>
+<input name="city" required maxlength="100">
 
 <label>State *</label>
-<input type="text" name="state" required>
+<input name="state" required maxlength="100">
 
 <label>ZIP Code *</label>
-<input type="text" name="zip-code" required>
+<input name="zipCode" required maxlength="20">
 
-<h3 class="section-title">2. Adoption Preferences</h3>
+<h3 class="section">2. Adoption Preferences</h3>
 
-<label>Which breed are you interested in? *</label>
-<select name="preferred-breed" required>
-  <option value="">Select a breed</option>
-  <option>Whippet</option>
-  <option>Italian Greyhound</option>
-  <option>Either breed</option>
+<label>Preferred Breed *</label>
+<select name="preferredBreed" required>
+<option value="">Choose a breed</option>
+<option>Whippet</option>
+<option>Italian Greyhound</option>
+<option>Either breed</option>
 </select>
 
-<label>What age would you prefer? *</label>
-<select name="preferred-age" required>
-  <option value="">Select preference</option>
-  <option>Young puppy</option>
-  <option>Older puppy</option>
-  <option>Adult dog</option>
-  <option>Senior dog</option>
-  <option>Any age</option>
+<label>Preferred Age *</label>
+<select name="preferredAge" required>
+<option value="">Choose an age</option>
+<option>Young puppy</option>
+<option>Older puppy</option>
+<option>Adult dog</option>
+<option>Senior dog</option>
+<option>Any age</option>
 </select>
 
-<label>Are you applying for a particular dog?</label>
-<input type="text" name="dog-of-interest"
-       placeholder="Enter the dog's name, if applicable">
+<label>Are you interested in a particular dog?</label>
+<input name="dogOfInterest" maxlength="120"
+placeholder="Dog's name, if applicable">
 
-<h3 class="section-title">3. Your Home</h3>
+<h3 class="section">3. Your Home</h3>
 
-<label>What type of home do you live in? *</label>
-<select name="home-type" required>
-  <option value="">Select home type</option>
-  <option>House</option>
-  <option>Apartment</option>
-  <option>Condominium</option>
-  <option>Townhouse</option>
-  <option>Other</option>
+<label>Type of Home *</label>
+<select name="homeType" required>
+<option value="">Choose one</option>
+<option>House</option>
+<option>Apartment</option>
+<option>Condominium</option>
+<option>Townhouse</option>
+<option>Other</option>
 </select>
 
 <label>Do you have a securely fenced yard? *</label>
-<select name="fenced-yard" required>
-  <option value="">Select an answer</option>
-  <option>Yes</option>
-  <option>No</option>
-  <option>Partially fenced</option>
+<select name="fencedYard" required>
+<option value="">Choose one</option>
+<option>Yes</option>
+<option>No</option>
+<option>Partially fenced</option>
 </select>
 
 <label>Who lives in your household? *</label>
-<textarea name="household-members" required
-placeholder="Please describe the adults, children and their ages, if applicable."></textarea>
+<textarea name="householdMembers" required maxlength="2000"
+placeholder="Describe the adults, children and their ages, if applicable."></textarea>
 
-<label>Do you currently have other pets? *</label>
-<select name="other-pets" required>
-  <option value="">Select an answer</option>
-  <option>No</option>
-  <option>Yes, dogs</option>
-  <option>Yes, cats</option>
-  <option>Yes, other pets</option>
-  <option>Yes, multiple types of pets</option>
+<label>Do you have other pets? *</label>
+<select name="otherPets" required>
+<option value="">Choose one</option>
+<option>No</option>
+<option>Yes, dogs</option>
+<option>Yes, cats</option>
+<option>Yes, other pets</option>
+<option>Yes, multiple types of pets</option>
 </select>
 
 <label>If yes, please describe your pets.</label>
-<textarea name="pet-details"></textarea>
+<textarea name="petDetails" maxlength="1500"></textarea>
 
-<h3 class="section-title">4. Dog Ownership Experience</h3>
+<h3 class="section">4. Dog Ownership Experience</h3>
 
 <label>Have you owned a dog before? *</label>
-<select name="dog-experience" required>
-  <option value="">Select an answer</option>
-  <option>Yes</option>
-  <option>No</option>
+<select name="dogExperience" required>
+<option value="">Choose one</option>
+<option>Yes</option>
+<option>No</option>
 </select>
 
 <label>Who will be the dog's primary caregiver? *</label>
-<input type="text" name="primary-caregiver" required>
+<input name="primaryCaregiver" required maxlength="150">
 
-<label>How many hours will the dog typically be alone each day? *</label>
-<select name="alone-time" required>
-  <option value="">Select an answer</option>
-  <option>Less than 2 hours</option>
-  <option>2–4 hours</option>
-  <option>4–6 hours</option>
-  <option>6–8 hours</option>
-  <option>More than 8 hours</option>
+<label>How long will the dog typically be alone each day? *</label>
+<select name="aloneTime" required>
+<option value="">Choose one</option>
+<option>Less than 2 hours</option>
+<option>2–4 hours</option>
+<option>4–6 hours</option>
+<option>6–8 hours</option>
+<option>More than 8 hours</option>
 </select>
 
 <label>Where will the dog sleep?</label>
-<input type="text" name="sleeping-arrangement">
+<input name="sleepingArrangement" maxlength="300">
 
-<label>How will you provide exercise and daily care?</label>
-<textarea name="daily-care" required></textarea>
+<label>How will you provide exercise and daily care? *</label>
+<textarea name="dailyCare" required maxlength="2000"></textarea>
 
-<h3 class="section-title">5. Veterinary Information</h3>
+<h3 class="section">5. Veterinary Information</h3>
 
 <label>Do you currently have a veterinarian? *</label>
-<select name="has-vet" required>
-  <option value="">Select an answer</option>
-  <option>Yes</option>
-  <option>No</option>
+<select name="hasVet" required>
+<option value="">Choose one</option>
+<option>Yes</option>
+<option>No</option>
 </select>
 
-<label>Veterinary clinic name (if applicable)</label>
-<input type="text" name="vet-clinic">
+<label>Veterinary Clinic Name</label>
+<input name="vetClinic" maxlength="150">
 
-<label>Veterinary clinic phone number (if applicable)</label>
-<input type="tel" name="vet-phone">
+<label>Veterinary Clinic Phone</label>
+<input name="vetPhone" maxlength="40">
 
-<h3 class="section-title">6. Your Adoption Motivation</h3>
+<h3 class="section">6. Adoption Motivation</h3>
 
 <label>Why would you like to adopt a Whippet or Italian Greyhound? *</label>
-<textarea name="adoption-reason" required></textarea>
+<textarea name="adoptionReason" required maxlength="2500"></textarea>
 
 <label>How would you handle unexpected veterinary expenses?</label>
-<textarea name="vet-expenses"></textarea>
+<textarea name="vetExpenses" maxlength="1500"></textarea>
 
-<label>Is there anything else you would like us to know?</label>
-<textarea name="additional-information"></textarea>
+<label>Anything else you would like us to know?</label>
+<textarea name="additionalInformation" maxlength="2000"></textarea>
 
-<h3 class="section-title">7. Applicant Agreement</h3>
+<h3 class="section">7. Applicant Agreement</h3>
 
-<div class="checkbox-row">
-  <input type="checkbox" name="truthful-information"
-         value="Agreed" required>
-  <span>I confirm that the information provided is truthful and accurate. *</span>
+<div class="agree">
+<input type="checkbox" name="truthfulInformation" value="Agreed" required>
+<span>I confirm that the information provided is truthful and accurate. *</span>
 </div>
 
-<div class="checkbox-row">
-  <input type="checkbox" name="responsible-care"
-         value="Agreed" required>
-  <span>I understand that adopting a dog involves a long-term commitment to proper care, exercise, training and veterinary attention. *</span>
+<div class="agree">
+<input type="checkbox" name="responsibleCare" value="Agreed" required>
+<span>I understand that adopting a dog is a long-term commitment involving proper care, exercise, training and veterinary attention. *</span>
 </div>
 
-<div class="checkbox-row">
-  <input type="checkbox" name="contact-permission"
-         value="Agreed" required>
-  <span>I agree that Happy Tails may contact me regarding this application. *</span>
+<div class="agree">
+<input type="checkbox" name="contactPermission" value="Agreed" required>
+<span>I agree that Happy Tails may contact me about this application. *</span>
 </div>
 
-<p class="small-note">
+<p class="note">
 Submitting this application does not guarantee approval or reserve a dog.
-Applications will be reviewed by Happy Tails.
+Applications are reviewed by Happy Tails.
 </p>
 
-<button type="submit">Submit Adoption Application</button>
-
+<button id="submitButton" type="submit">Submit Adoption Application</button>
 </form>
 </div>
 
-<div id="successMessage">
-  <h2>Application Submitted!</h2>
-  <p>
-    Thank you for applying to adopt through Happy Tails.
-    Your application has been submitted successfully.
-    We appreciate your interest and will contact you regarding
-    the next steps.
-  </p>
-  <a href="index.html">Return to Happy Tails</a>
+<div class="success" id="successArea">
+<h2>Application Submitted!</h2>
+<p>Thank you for applying through Happy Tails. Your application has been received. We appreciate your interest and will contact you regarding the next steps.</p>
+<a href="index.html">Return to Happy Tails</a>
 </div>
 
 </div>
 </div>
 
-<footer>
-  © 2026 Happy Tails. All rights reserved.
-</footer>
+<footer>© 2026 Happy Tails. All rights reserved.</footer>
 
-<script>
-const params = new URLSearchParams(window.location.search);
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
-if (params.get("submitted") === "true") {
-  document.getElementById("applicationContent").style.display = "none";
-  document.getElementById("successMessage").style.display = "block";
-}
+import {
+ getFirestore, collection, addDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBoevm-A9bLXbDdeBUOBUy-Oqpa26MtOFI",
+ authDomain: "puppy-adoption-website-e9dc8.firebaseapp.com",
+ projectId: "puppy-adoption-website-e9dc8",
+ storageBucket: "puppy-adoption-website-e9dc8.firebasestorage.app",
+ messagingSenderId: "327382405780",
+ appId: "1:327382405780:web:c7186a70045fa42d44da81",
+ measurementId: "G-1NJLKD8345"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const form = document.getElementById("adoptionForm");
+const button = document.getElementById("submitButton");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async (event) => {
+ event.preventDefault();
+
+ if (!form.reportValidity()) return;
+
+ button.disabled = true;
+ button.textContent = "Submitting...";
+ message.style.display = "block";
+ message.style.background = "#edf3fa";
+ message.style.color = "#174d83";
+ message.textContent = "Submitting your application. Please wait.";
+
+ try {
+  const formData = new FormData(form);
+  const application = {};
+
+  for (const [key, value] of formData.entries()) {
+   if (key !== "website") {
+    application[key] = String(value).trim();
+   }
+  }
+
+  application.status = "Pending";
+  application.createdAt = serverTimestamp();
+
+  await addDoc(collection(db, "applications"), application);
+
+  form.reset();
+  document.getElementById("formArea").style.display = "none";
+  document.getElementById("successArea").style.display = "block";
+  window.scrollTo({top: 0, behavior: "smooth"});
+
+ } catch (error) {
+  console.error("Application submission error:", error);
+  message.style.background = "#fff0f0";
+  message.style.color = "#a12626";
+  message.textContent =
+   "We couldn't submit your application. Please check your internet connection and try again. If the problem continues, contact Happy Tails.";
+  button.disabled = false;
+  button.textContent = "Submit Adoption Application";
+ }
+});
 </script>
 
 </body>
