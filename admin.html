@@ -7,168 +7,62 @@
 <title>Admin Dashboard | Happy Tails</title>
 
 <style>
-* { box-sizing:border-box; }
-
-body {
- font-family:Arial,sans-serif;
- background:#fffaf5;
- margin:0;
- color:#333;
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fffaf5;margin:0;color:#333}
+header{background:#65432f;color:white;padding:22px;text-align:center}
+main{max-width:900px;margin:30px auto;padding:20px}
+.panel,.puppy-card,.review-admin-card,.application-card{
+ background:white;padding:22px;border-radius:12px;
+ box-shadow:0 3px 15px #0001;margin-bottom:22px
 }
-
-header {
- background:#65432f;
- color:white;
- padding:22px;
- text-align:center;
+h2,h3{color:#65432f}
+label{display:block;font-weight:bold;margin-top:12px}
+input,select,textarea{
+ width:100%;padding:12px;margin:8px 0 12px;
+ border:1px solid #ddd;border-radius:6px;font-size:15px
 }
-
-main {
- max-width:850px;
- margin:30px auto;
- padding:20px;
+input[readonly]{background:#f3eee9;color:#65432f;font-weight:bold}
+button{
+ background:#8b563d;color:white;border:0;padding:12px 18px;
+ border-radius:6px;cursor:pointer;margin:4px 3px
 }
-
-.panel,.puppy-card,.review-admin-card {
- background:white;
- padding:24px;
- border-radius:12px;
- box-shadow:0 3px 15px #0001;
- margin-bottom:22px;
+button:disabled{opacity:.6;cursor:not-allowed}
+.hidden{display:none}
+#message{margin:15px 0;line-height:1.5}
+.puppy-card img{
+ width:100%;max-height:260px;object-fit:cover;border-radius:9px
 }
-
-h2,h3 { color:#65432f; }
-
-label {
- display:block;
- font-weight:bold;
- margin-top:12px;
+.puppy-card h3{margin-bottom:8px}
+.puppy-card p{line-height:1.5;white-space:pre-line}
+.status{
+ display:inline-block;background:#eee;padding:7px 12px;
+ border-radius:20px;font-size:13px;margin:5px 0
 }
-
-input,select,textarea {
- width:100%;
- padding:12px;
- margin:8px 0 12px;
- border:1px solid #ddd;
- border-radius:6px;
- font-size:15px;
-}
-
-input[readonly] {
- background:#f3eee9;
- color:#65432f;
- font-weight:bold;
-}
-
-button {
- background:#8b563d;
- color:white;
- border:0;
- padding:12px 18px;
- border-radius:6px;
- cursor:pointer;
- margin:4px 3px;
-}
-
-button:disabled {
- opacity:.6;
- cursor:not-allowed;
-}
-
-.hidden { display:none; }
-
-#message {
- margin:15px 0;
- line-height:1.5;
-}
-
-.puppy-card img {
- width:100%;
- max-height:260px;
- object-fit:cover;
- border-radius:9px;
-}
-
-.puppy-card h3 { margin-bottom:8px; }
-
-.puppy-card p {
- line-height:1.5;
- white-space:pre-line;
-}
-
-.status {
- display:inline-block;
- background:#eee;
- padding:7px 12px;
- border-radius:20px;
- font-size:13px;
- margin:5px 0;
-}
-
-.edit-button { background:#276c9b; }
-.delete-button { background:#b52e2e; }
-.cancel-button { background:#666; }
-.status-button { background:#55734a; }
-
-.help {
- color:#777;
- font-size:13px;
- line-height:1.5;
- margin-bottom:12px;
-}
-
-.fee-info {
- background:#f3e4d8;
- padding:14px;
- border-radius:8px;
- margin:12px 0;
- line-height:1.8;
- font-size:14px;
-}
-
-.review-admin-card {
- border:1px solid #e4d8d0;
- box-shadow:none;
- padding:17px;
-}
-
-.review-admin-card h3 {
- margin:0 0 8px;
-}
-
-.admin-stars {
- color:#e5a000;
- font-size:20px;
-}
-
-.review-admin-text {
- white-space:pre-wrap;
- line-height:1.6;
- overflow-wrap:anywhere;
-}
-
-.review-admin-date {
- font-size:12px;
- color:#777;
-}
-
-.review-admin-card .delete-button {
- margin-top:10px;
-}
-
-#reviewAdminList {
- margin-top:18px;
-}
-
-@media(max-width:600px) {
- main {
-  padding:12px;
-  margin:15px auto;
- }
-
- .panel,.puppy-card,.review-admin-card {
-  padding:16px;
- }
+.edit-button{background:#276c9b}
+.delete-button{background:#b52e2e}
+.cancel-button{background:#666}
+.status-button{background:#55734a}
+.help{color:#777;font-size:13px;line-height:1.5;margin-bottom:12px}
+.fee-info{background:#f3e4d8;padding:14px;border-radius:8px;margin:12px 0;line-height:1.8;font-size:14px}
+.review-admin-card{border:1px solid #e4d8d0;box-shadow:none;padding:17px}
+.review-admin-card h3{margin:0 0 8px}
+.admin-stars{color:#e5a000;font-size:20px}
+.review-admin-text{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+.review-admin-date{font-size:12px;color:#777}
+#reviewAdminList,#applicationList{margin-top:18px}
+.application-card{border:1px solid #dce5ef;box-shadow:none;padding:18px}
+.application-card h3{margin-top:0}
+.application-details{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}
+.application-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.application-actions select{flex:1;min-width:140px;margin:4px}
+.application-status{display:inline-block;padding:7px 12px;border-radius:20px;background:#eee;font-size:13px}
+.pending{background:#fff0c9;color:#765000}
+.approved{background:#dff2e4;color:#21643a}
+.rejected{background:#ffe3e3;color:#9b2424}
+.application-date{font-size:12px;color:#777}
+@media(max-width:600px){
+ main{padding:12px;margin:15px auto}
+ .panel,.puppy-card,.review-admin-card,.application-card{padding:16px}
 }
 </style>
 </head>
@@ -177,21 +71,18 @@ button:disabled {
 
 <header>
 <h1>Happy Tails Admin</h1>
-<p>Manage Your Dog Adoption Listings and Customer Reviews</p>
+<p>Manage Dog Listings, Customer Reviews and Adoption Applications</p>
 </header>
 
 <main>
 
 <section class="panel" id="loginPanel">
 <h2>Administrator Login</h2>
-
 <form id="loginForm">
 <label>Email address</label>
 <input id="email" type="email" required>
-
 <label>Password</label>
 <input id="password" type="password" required>
-
 <button type="submit">Log In</button>
 </form>
 </section>
@@ -215,12 +106,9 @@ button:disabled {
 </select>
 
 <label>Age</label>
-<input id="age" type="text"
-placeholder="Example: 13 weeks, 2 years, 8 years" required>
+<input id="age" type="text" placeholder="Example: 13 weeks, 2 years, 8 years" required>
 
-<p class="help">
-Enter the age using weeks, months or years. The adoption fee will be calculated automatically.
-</p>
+<p class="help">Enter age using weeks, months or years. The adoption fee is calculated automatically.</p>
 
 <div class="fee-info">
 <strong>Automatic Adoption Fee Guide</strong><br>
@@ -231,12 +119,8 @@ Enter the age using weeks, months or years. The adoption fee will be calculated 
 </div>
 
 <label>Adoption Fee (USD)</label>
-<input id="fee" type="number" min="0" step="0.01"
-placeholder="Calculated automatically" readonly required>
-
-<p id="feeMessage" class="help">
-Enter the dog's age to calculate the adoption fee.
-</p>
+<input id="fee" type="number" min="0" step="0.01" placeholder="Calculated automatically" readonly required>
+<p id="feeMessage" class="help">Enter the dog's age to calculate the adoption fee.</p>
 
 <label>Gender</label>
 <select id="gender" required>
@@ -253,87 +137,61 @@ Enter the dog's age to calculate the adoption fee.
 </select>
 
 <label>Description</label>
-<textarea id="description" rows="5"
-placeholder="Write about the dog's personality, temperament, health and other information."></textarea>
+<textarea id="description" rows="5" placeholder="Personality, temperament, health and other information."></textarea>
 
 <label>Dog Photo</label>
-<input id="photo" type="file"
-accept="image/jpeg,image/png,image/webp">
-
-<p class="help">
-JPG, PNG or WebP. Maximum file size: 5 MB.
-When editing, leave empty to keep the existing photo.
-</p>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<p class="help">JPG, PNG or WebP. Maximum 5 MB. When editing, leave empty to keep the existing photo.</p>
 
 <button id="saveButton" type="submit">Upload and Save Dog</button>
-
-<button id="cancelEditButton"
-class="cancel-button hidden" type="button">
-Cancel Editing
-</button>
-
+<button id="cancelEditButton" class="cancel-button hidden" type="button">Cancel Editing</button>
 </form>
 
 <hr>
 
 <h2>Your Dog Listings</h2>
-<p class="help">
-Manage your dogs, edit their information, delete listings or change their adoption status.
-</p>
-
+<p class="help">Manage, edit, delete or change the status of your dog listings.</p>
 <div id="puppyList">Loading listings...</div>
 
 <hr>
 
 <h2>Customer Reviews Management</h2>
-
-<p class="help">
-View customer feedback submitted through your public website.
-You can delete reviews that should no longer be displayed.
-</p>
-
-<div id="reviewAdminList">
-Loading customer reviews...
-</div>
+<p class="help">View customer feedback and delete reviews when necessary.</p>
+<div id="reviewAdminList">Loading customer reviews...</div>
 
 <hr>
 
+<h2>Adoption Applications</h2>
+<p class="help">
+View applications submitted through your Happy Tails application page.
+Change each application to Pending, Approved or Rejected.
+</p>
+<div id="applicationList">Loading adoption applications...</div>
+
+<hr>
 <button id="logoutButton" type="button">Log Out</button>
 
 </section>
 
 <div id="message" role="status"></div>
-
 </main>
 
 <script type="module">
 
-import {
- initializeApp
-} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
 import {
- getAuth,
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
+ getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- addDoc,
- serverTimestamp,
- onSnapshot,
- doc,
- updateDoc,
- deleteDoc,
- query,
- orderBy
+ getFirestore,collection,addDoc,serverTimestamp,onSnapshot,
+ doc,updateDoc,deleteDoc,query,orderBy
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 
-/* CORRECTED FIREBASE CONFIGURATION */
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
  apiKey: "AIzaSyBoevm-A9bLXbDdeBUOBUy-Oqpa26MtOFI",
@@ -363,6 +221,7 @@ const saveButton = document.getElementById("saveButton");
 const puppyForm = document.getElementById("puppyForm");
 const puppyList = document.getElementById("puppyList");
 const reviewAdminList = document.getElementById("reviewAdminList");
+const applicationList = document.getElementById("applicationList");
 
 const ageInput = document.getElementById("age");
 const feeInput = document.getElementById("fee");
@@ -372,19 +231,28 @@ let editingId = null;
 let editingImageUrl = null;
 let unsubscribePuppies = null;
 let unsubscribeReviews = null;
+let unsubscribeApplications = null;
 
 
 /* MESSAGE */
 
-function showMessage(text,error=false) {
+function showMessage(text,error=false){
  message.textContent = text;
  message.style.color = error ? "#b00020" : "#287342";
 }
 
 
+/* ADMIN CHECK */
+
+function isAdmin(){
+ return auth.currentUser &&
+ auth.currentUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+}
+
+
 /* AUTOMATIC ADOPTION FEES */
 
-function calculateAdoptionFee(ageText) {
+function calculateAdoptionFee(ageText){
 
  const age = String(ageText || "").toLowerCase().trim();
 
@@ -394,26 +262,24 @@ function calculateAdoptionFee(ageText) {
 
  let totalMonths = null;
 
- if (yearsMatch) totalMonths = Number(yearsMatch[1]) * 12;
- if (monthsMatch) totalMonths = (totalMonths || 0) + Number(monthsMatch[1]);
- if (weeksMatch) totalMonths = (totalMonths || 0) + Number(weeksMatch[1]) / 4.345;
+ if(yearsMatch) totalMonths = Number(yearsMatch[1])*12;
+ if(monthsMatch) totalMonths = (totalMonths || 0)+Number(monthsMatch[1]);
+ if(weeksMatch) totalMonths = (totalMonths || 0)+Number(weeksMatch[1])/4.345;
 
- if (totalMonths === null || !Number.isFinite(totalMonths) || totalMonths < 0) {
-  return null;
- }
+ if(totalMonths === null || !Number.isFinite(totalMonths) || totalMonths < 0) return null;
 
- if (totalMonths < 24) return 800;
- if (totalMonths < 60) return 650;
- if (totalMonths < 96) return 400;
+ if(totalMonths < 24) return 800;
+ if(totalMonths < 60) return 650;
+ if(totalMonths < 96) return 400;
 
  return 235;
 }
 
-function updateFeeFromAge() {
+function updateFeeFromAge(){
 
  const fee = calculateAdoptionFee(ageInput.value);
 
- if (fee === null) {
+ if(fee === null){
   feeInput.value = "";
   feeMessage.textContent = "Please enter a valid age.";
   feeMessage.style.color = "#b00020";
@@ -430,7 +296,7 @@ ageInput.addEventListener("input",updateFeeFromAge);
 
 /* FORM DATA */
 
-function getFormData(imageUrl) {
+function getFormData(imageUrl){
  return {
   name:document.getElementById("name").value.trim(),
   breed:document.getElementById("breed").value,
@@ -445,17 +311,15 @@ function getFormData(imageUrl) {
 }
 
 
-/* CLOUDINARY PHOTO UPLOAD */
+/* CLOUDINARY UPLOAD */
 
-async function uploadPhoto(file) {
+async function uploadPhoto(file){
 
- if (!file) return null;
+ if(!file) return null;
 
- if (file.size > 5 * 1024 * 1024) {
-  throw new Error("Please choose an image smaller than 5 MB.");
- }
+ if(file.size > 5*1024*1024) throw new Error("Please choose an image smaller than 5 MB.");
 
- if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
   throw new Error("Please use a JPG, PNG or WebP image.");
  }
 
@@ -464,44 +328,26 @@ async function uploadPhoto(file) {
  formData.append("upload_preset",UPLOAD_PRESET);
 
  const controller = new AbortController();
- const timeout = setTimeout(() => controller.abort(),30000);
+ const timeout = setTimeout(()=>controller.abort(),30000);
 
- try {
-
+ try{
   const response = await fetch(
    `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-   {
-    method:"POST",
-    body:formData,
-    signal:controller.signal
-   }
+   {method:"POST",body:formData,signal:controller.signal}
   );
 
   const result = await response.json();
 
-  if (!response.ok) {
-   throw new Error(result.error?.message || "Photo upload failed.");
-  }
-
-  if (!result.secure_url) {
-   throw new Error("No image URL was returned.");
-  }
+  if(!response.ok) throw new Error(result.error?.message || "Photo upload failed.");
+  if(!result.secure_url) throw new Error("No image URL was returned.");
 
   return result.secure_url;
 
- } catch(error) {
-
-  if (error.name === "AbortError") {
-   throw new Error("Photo upload timed out. Please try again.");
-  }
-
-  if (error instanceof TypeError) {
-   throw new Error("Network error. Check your internet connection.");
-  }
-
+ }catch(error){
+  if(error.name === "AbortError") throw new Error("Photo upload timed out. Please try again.");
+  if(error instanceof TypeError) throw new Error("Network error. Check your internet connection.");
   throw error;
-
- } finally {
+ }finally{
   clearTimeout(timeout);
  }
 }
@@ -509,105 +355,89 @@ async function uploadPhoto(file) {
 
 /* AUTHENTICATION */
 
-onAuthStateChanged(auth,user => {
+onAuthStateChanged(auth,user=>{
 
- if (unsubscribePuppies) {
-  unsubscribePuppies();
-  unsubscribePuppies = null;
- }
+ if(unsubscribePuppies){unsubscribePuppies();unsubscribePuppies=null;}
+ if(unsubscribeReviews){unsubscribeReviews();unsubscribeReviews=null;}
+ if(unsubscribeApplications){unsubscribeApplications();unsubscribeApplications=null;}
 
- if (unsubscribeReviews) {
-  unsubscribeReviews();
-  unsubscribeReviews = null;
- }
-
- if (user && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+ if(user && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()){
 
   loginPanel.classList.add("hidden");
   adminPanel.classList.remove("hidden");
-
   showMessage("Welcome, administrator.");
 
   loadPuppies();
   loadReviews();
+  loadApplications();
 
- } else {
+ }else{
 
   adminPanel.classList.add("hidden");
   loginPanel.classList.remove("hidden");
 
-  if (user) signOut(auth);
-
+  if(user) signOut(auth);
  }
-
 });
 
 
 /* LOGIN */
 
-document.getElementById("loginForm")
-.addEventListener("submit",async e => {
+document.getElementById("loginForm").addEventListener("submit",async e=>{
 
  e.preventDefault();
  showMessage("Signing in...");
 
- try {
-
+ try{
   const email = document.getElementById("email").value.trim();
 
-  if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+  if(email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()){
    throw new Error("This email is not authorized as administrator.");
   }
 
   await signInWithEmailAndPassword(
-   auth,
-   email,
-   document.getElementById("password").value
+   auth,email,document.getElementById("password").value
   );
 
   showMessage("Login successful.");
 
- } catch(error) {
+ }catch(error){
   showMessage(error.message,true);
  }
-
 });
 
 
 /* LOGOUT */
 
-document.getElementById("logoutButton")
-.addEventListener("click",async () => {
+document.getElementById("logoutButton").addEventListener("click",async()=>{
 
- try {
+ try{
   await signOut(auth);
   showMessage("You have logged out.");
- } catch(error) {
+ }catch(error){
   showMessage(error.message,true);
  }
-
 });
 
 
 /* LOAD DOG LISTINGS */
 
-function loadPuppies() {
+function loadPuppies(){
 
  puppyList.textContent = "Loading listings...";
 
  unsubscribePuppies = onSnapshot(
   collection(db,"puppies"),
-
-  snapshot => {
+  snapshot=>{
 
    puppyList.replaceChildren();
 
-   if (snapshot.empty) {
+   if(snapshot.empty){
     puppyList.textContent = "No dog listings have been posted yet.";
     return;
    }
 
-   snapshot.forEach(puppyDoc => {
+   snapshot.forEach(puppyDoc=>{
 
     const puppy = puppyDoc.data();
     const id = puppyDoc.id;
@@ -616,21 +446,19 @@ function loadPuppies() {
     card.className = "puppy-card";
 
     const image = document.createElement("img");
-
-    if (puppy.imageUrl) image.src = puppy.imageUrl;
+    if(puppy.imageUrl) image.src = puppy.imageUrl;
     image.alt = puppy.name || "Dog photo";
 
     const title = document.createElement("h3");
     title.textContent = puppy.name || "Unnamed dog";
 
     const details = document.createElement("p");
-
     details.textContent =
-     "Breed: " + (puppy.breed || "") + "\n" +
-     "Age: " + (puppy.age || "") + "\n" +
-     "Gender: " + (puppy.gender || "") + "\n" +
-     "Adoption fee: $" + (puppy.adoptionFee ?? 0) + "\n" +
-     "Description: " + (puppy.description || "");
+     "Breed: "+(puppy.breed || "")+"\n"+
+     "Age: "+(puppy.age || "")+"\n"+
+     "Gender: "+(puppy.gender || "")+"\n"+
+     "Adoption fee: $"+(puppy.adoptionFee ?? 0)+"\n"+
+     "Description: "+(puppy.description || "");
 
     const status = document.createElement("span");
     status.className = "status";
@@ -639,19 +467,19 @@ function loadPuppies() {
     const editButton = document.createElement("button");
     editButton.className = "edit-button";
     editButton.textContent = "Edit Dog";
-    editButton.addEventListener("click",() => editPuppy(id,puppy));
+    editButton.addEventListener("click",()=>editPuppy(id,puppy));
 
     const deleteButton = document.createElement("button");
     deleteButton.className = "delete-button";
     deleteButton.textContent = "Delete Dog";
-    deleteButton.addEventListener("click",() => deletePuppy(id,puppy.name));
+    deleteButton.addEventListener("click",()=>deletePuppy(id,puppy.name));
 
     const statusLabel = document.createElement("label");
     statusLabel.textContent = "Change adoption status";
 
     const statusSelect = document.createElement("select");
 
-    ["Available","Reserved","Adopted"].forEach(value => {
+    ["Available","Reserved","Adopted"].forEach(value=>{
      const option = document.createElement("option");
      option.value = value;
      option.textContent = value;
@@ -666,41 +494,30 @@ function loadPuppies() {
     statusButton.className = "status-button";
     statusButton.textContent = "Update Status";
 
-    statusButton.addEventListener("click",async () => {
+    statusButton.addEventListener("click",async()=>{
 
-     try {
+     if(!isAdmin()) return showMessage("Administrator login required.",true);
 
+     try{
       await updateDoc(doc(db,"puppies",id),{status:statusSelect.value});
-
-      showMessage(`${puppy.name} status updated to ${statusSelect.value}.`);
-
-     } catch(error) {
+      showMessage((puppy.name || "Dog")+" status updated.");
+     }catch(error){
       showMessage(error.message,true);
      }
-
     });
 
-    card.append(
-     image,title,status,details,
-     editButton,deleteButton,
-     statusLabel,statusSelect,statusButton
-    );
-
+    card.append(image,title,status,details,editButton,deleteButton,statusLabel,statusSelect,statusButton);
     puppyList.appendChild(card);
-
    });
-
   },
-
-  error => showMessage(error.message,true)
+  error=>showMessage(error.message,true)
  );
-
 }
 
 
 /* EDIT DOG */
 
-function editPuppy(id,puppy) {
+function editPuppy(id,puppy){
 
  editingId = id;
  editingImageUrl = puppy.imageUrl || null;
@@ -713,46 +530,39 @@ function editPuppy(id,puppy) {
  document.getElementById("description").value = puppy.description || "";
  document.getElementById("photo").value = "";
 
- if (puppy.adoptionFee !== undefined) {
+ if(puppy.adoptionFee !== undefined){
   feeInput.value = puppy.adoptionFee;
-  feeMessage.textContent = "Saved adoption fee: $" + puppy.adoptionFee;
+  feeMessage.textContent = "Saved adoption fee: $"+puppy.adoptionFee;
   feeMessage.style.color = "#287342";
- } else {
+ }else{
   updateFeeFromAge();
  }
 
  document.getElementById("formTitle").textContent = "Edit Dog";
  saveButton.textContent = "Save Changes";
-
  document.getElementById("cancelEditButton").classList.remove("hidden");
-
  document.getElementById("formTitle").scrollIntoView({behavior:"smooth"});
 
- showMessage("Editing " + (puppy.name || "dog") + ".");
+ showMessage("Editing "+(puppy.name || "dog")+".");
 }
 
 
 /* RESET FORM */
 
-function resetEditing() {
+function resetEditing(){
 
  editingId = null;
  editingImageUrl = null;
-
  puppyForm.reset();
  feeInput.value = "";
-
  feeMessage.textContent = "Enter the dog's age to calculate the adoption fee.";
  feeMessage.style.color = "#777";
-
  document.getElementById("formTitle").textContent = "Add a Dog";
  saveButton.textContent = "Upload and Save Dog";
-
  document.getElementById("cancelEditButton").classList.add("hidden");
 }
 
-document.getElementById("cancelEditButton")
-.addEventListener("click",() => {
+document.getElementById("cancelEditButton").addEventListener("click",()=>{
  resetEditing();
  showMessage("Editing cancelled.");
 });
@@ -760,43 +570,32 @@ document.getElementById("cancelEditButton")
 
 /* DELETE DOG */
 
-async function deletePuppy(id,name) {
+async function deletePuppy(id,name){
 
- if (!confirm("Are you sure you want to delete " + (name || "this dog") + "?")) {
-  return;
- }
+ if(!isAdmin()) return showMessage("Administrator login required.",true);
 
- try {
+ if(!confirm("Are you sure you want to delete "+(name || "this dog")+"?")) return;
 
+ try{
   await deleteDoc(doc(db,"puppies",id));
-
-  if (editingId === id) resetEditing();
-
+  if(editingId === id) resetEditing();
   showMessage("Dog listing deleted successfully.");
-
- } catch(error) {
+ }catch(error){
   showMessage(error.message,true);
  }
-
 }
 
 
-/* ADD OR UPDATE DOG */
+/* SAVE DOG */
 
-puppyForm.addEventListener("submit",async e => {
+puppyForm.addEventListener("submit",async e=>{
 
  e.preventDefault();
 
- if (saveButton.disabled) return;
+ if(saveButton.disabled) return;
+ if(!isAdmin()) return showMessage("Please log in with your administrator account.",true);
 
- const user = auth.currentUser;
-
- if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-  showMessage("Please log in with your administrator account.",true);
-  return;
- }
-
- if (calculateAdoptionFee(ageInput.value) === null) {
+ if(calculateAdoptionFee(ageInput.value) === null){
   showMessage("Please enter an age that matches an adoption fee category.",true);
   return;
  }
@@ -805,102 +604,82 @@ puppyForm.addEventListener("submit",async e => {
 
  const file = document.getElementById("photo").files[0];
 
- if (!editingId && !file) {
+ if(!editingId && !file){
   showMessage("Please select a dog photo.",true);
   return;
  }
 
  saveButton.disabled = true;
 
- try {
+ try{
 
   let imageUrl = editingImageUrl;
 
-  if (file) {
+  if(file){
    showMessage("Uploading dog photo. Please wait...");
    imageUrl = await uploadPhoto(file);
   }
 
-  if (!imageUrl) throw new Error("Please select a dog photo.");
+  if(!imageUrl) throw new Error("Please select a dog photo.");
 
   const dogData = getFormData(imageUrl);
 
-  if (editingId) {
-
+  if(editingId){
    showMessage("Updating dog details...");
-
    await updateDoc(doc(db,"puppies",editingId),dogData);
-
    showMessage("Dog details updated successfully!");
-
-  } else {
-
+  }else{
    showMessage("Saving dog details...");
-
    await addDoc(collection(db,"puppies"),{
-    ...dogData,
-    createdAt:serverTimestamp()
+    ...dogData,createdAt:serverTimestamp()
    });
-
    showMessage("Dog successfully added!");
   }
 
   resetEditing();
 
- } catch(error) {
-
+ }catch(error){
   console.error("Dog save error:",error);
-
   showMessage(error.message || "Something went wrong. Please try again.",true);
-
- } finally {
+ }finally{
   saveButton.disabled = false;
  }
-
 });
 
 
-/* CUSTOMER REVIEWS MANAGEMENT */
+/* CUSTOMER REVIEWS */
 
-function loadReviews() {
+function loadReviews(){
 
  reviewAdminList.textContent = "Loading customer reviews...";
 
- const reviewsQuery = query(
-  collection(db,"reviews"),
-  orderBy("createdAt","desc")
- );
+ const reviewsQuery = query(collection(db,"reviews"),orderBy("createdAt","desc"));
 
  unsubscribeReviews = onSnapshot(
   reviewsQuery,
-
-  snapshot => {
+  snapshot=>{
 
    reviewAdminList.replaceChildren();
 
-   if (snapshot.empty) {
+   if(snapshot.empty){
     reviewAdminList.textContent = "No customer reviews have been submitted yet.";
     return;
    }
 
-   snapshot.forEach(reviewDoc => {
+   snapshot.forEach(reviewDoc=>{
 
     const review = reviewDoc.data();
-    const reviewId = reviewDoc.id;
-
     const card = document.createElement("div");
     card.className = "review-admin-card";
 
-    const customerName = document.createElement("h3");
-    customerName.textContent = review.name || "Customer";
+    const name = document.createElement("h3");
+    name.textContent = review.name || "Customer";
 
     const stars = document.createElement("div");
     stars.className = "admin-stars";
 
     const rating = Math.max(0,Math.min(5,Number(review.rating) || 0));
-
-    stars.textContent =
-     "★".repeat(rating) + "☆".repeat(5-rating);
+    stars.textContent = "★".repeat(rating)+"☆".repeat(5-rating);
 
     const reviewText = document.createElement("p");
     reviewText.className = "review-admin-text";
@@ -909,87 +688,205 @@ function loadReviews() {
     const date = document.createElement("p");
     date.className = "review-admin-date";
 
-    if (review.createdAt && typeof review.createdAt.toDate === "function") {
-     date.textContent = "Submitted: " +
-      review.createdAt.toDate().toLocaleString();
-    } else {
-     date.textContent = "Submission date unavailable";
-    }
+    date.textContent = review.createdAt?.toDate
+     ? "Submitted: "+review.createdAt.toDate().toLocaleString()
+     : "Submission date unavailable";
 
     const deleteButton = document.createElement("button");
     deleteButton.className = "delete-button";
     deleteButton.textContent = "Delete Review";
 
-    deleteButton.addEventListener("click",async () => {
+    deleteButton.addEventListener("click",async()=>{
 
-     const currentUser = auth.currentUser;
-
-     if (
-      !currentUser ||
-      currentUser.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()
-     ) {
-      showMessage("Administrator login required.",true);
-      return;
-     }
-
-     const confirmed = confirm(
-      "Are you sure you want to delete this customer's review? This cannot be undone."
-     );
-
-     if (!confirmed) return;
+     if(!isAdmin()) return showMessage("Administrator login required.",true);
+     if(!confirm("Delete this customer's review?")) return;
 
      deleteButton.disabled = true;
-     deleteButton.textContent = "Deleting...";
 
-     try {
-
-      await deleteDoc(doc(db,"reviews",reviewId));
-
+     try{
+      await deleteDoc(doc(db,"reviews",reviewDoc.id));
       showMessage("Customer review deleted successfully.");
-
-     } catch(error) {
-
-      console.error("Review deletion error:",error);
-
-      showMessage(
-       "Could not delete this review. Check your Firestore security rules.",
-       true
-      );
-
+     }catch(error){
+      showMessage("Could not delete review: "+error.message,true);
       deleteButton.disabled = false;
-      deleteButton.textContent = "Delete Review";
      }
-
     });
 
-    card.append(
-     customerName,
-     stars,
-     reviewText,
-     date,
-     deleteButton
-    );
-
+    card.append(name,stars,reviewText,date,deleteButton);
     reviewAdminList.appendChild(card);
-
    });
-
   },
-
-  error => {
-
-   console.error("Review loading error:",error);
-
-   reviewAdminList.textContent =
-    "Could not load reviews. Please check your Firestore permissions.";
-
+  error=>{
+   console.error(error);
+   reviewAdminList.textContent = "Could not load reviews. Check Firestore permissions.";
   }
+ );
+}
 
+
+/* ADOPTION APPLICATIONS */
+
+function loadApplications(){
+
+ applicationList.textContent = "Loading adoption applications...";
+
+ const applicationsQuery = query(
+  collection(db,"applications"),
+  orderBy("createdAt","desc")
  );
 
+ unsubscribeApplications = onSnapshot(
+  applicationsQuery,
+  snapshot=>{
+
+   applicationList.replaceChildren();
+
+   if(snapshot.empty){
+    applicationList.textContent = "No adoption applications have been submitted yet.";
+    return;
+   }
+
+   const heading = document.createElement("p");
+   heading.innerHTML = "<strong>Total applications: "+snapshot.size+"</strong>";
+   applicationList.appendChild(heading);
+
+   snapshot.forEach(applicationDoc=>{
+
+    const data = applicationDoc.data();
+    const id = applicationDoc.id;
+
+    const card = document.createElement("div");
+    card.className = "application-card";
+
+    const title = document.createElement("h3");
+    title.textContent = data.fullName || "Applicant";
+
+    const status = document.createElement("span");
+    const currentStatus = data.status || "Pending";
+    status.className = "application-status "+
+     (currentStatus === "Approved" ? "approved" :
+      currentStatus === "Rejected" ? "rejected" : "pending");
+    status.textContent = currentStatus;
+
+    const details = document.createElement("div");
+    details.className = "application-details";
+
+    const fields = [
+     ["Email",data.email],
+     ["Phone",data.phone],
+     ["City",data.city],
+     ["State",data.state],
+     ["ZIP Code",data.zipCode],
+     ["Preferred Breed",data.preferredBreed],
+     ["Preferred Age",data.preferredAge],
+     ["Dog of Interest",data.dogOfInterest],
+     ["Home Type",data.homeType],
+     ["Fenced Yard",data.fencedYard],
+     ["Household Members",data.householdMembers],
+     ["Other Pets",data.otherPets],
+     ["Pet Details",data.petDetails],
+     ["Previous Dog Experience",data.dogExperience],
+     ["Primary Caregiver",data.primaryCaregiver],
+     ["Hours Alone",data.aloneTime],
+     ["Sleeping Arrangement",data.sleepingArrangement],
+     ["Daily Care Plan",data.dailyCare],
+     ["Has Veterinarian",data.hasVet],
+     ["Veterinary Clinic",data.vetClinic],
+     ["Veterinary Phone",data.vetPhone],
+     ["Reason for Adoption",data.adoptionReason],
+     ["Veterinary Expenses Plan",data.vetExpenses],
+     ["Additional Information",data.additionalInformation],
+     ["Truthful Information Agreement",data.truthfulInformation],
+     ["Responsible Care Agreement",data.responsibleCare],
+     ["Contact Permission",data.contactPermission]
+    ];
+
+    details.textContent = fields
+     .filter(([label,value])=>value !== undefined && value !== "")
+     .map(([label,value])=>label+": "+value)
+     .join("\n");
+
+    const date = document.createElement("p");
+    date.className = "application-date";
+    date.textContent = data.createdAt?.toDate
+     ? "Submitted: "+data.createdAt.toDate().toLocaleString()
+     : "Submission date unavailable";
+
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Application status";
+
+    const actions = document.createElement("div");
+    actions.className = "application-actions";
+
+    const statusSelect = document.createElement("select");
+
+    ["Pending","Approved","Rejected"].forEach(value=>{
+     const option = document.createElement("option");
+     option.value = value;
+     option.textContent = value;
+     statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = ["Pending","Approved","Rejected"].includes(currentStatus)
+     ? currentStatus : "Pending";
+
+    const updateButton = document.createElement("button");
+    updateButton.className = "status-button";
+    updateButton.textContent = "Update Status";
+
+    updateButton.addEventListener("click",async()=>{
+
+     if(!isAdmin()) return showMessage("Administrator login required.",true);
+
+     updateButton.disabled = true;
+
+     try{
+      await updateDoc(doc(db,"applications",id),{
+       status:statusSelect.value
+      });
+      showMessage("Application status updated to "+statusSelect.value+".");
+     }catch(error){
+      showMessage("Could not update application: "+error.message,true);
+     }finally{
+      updateButton.disabled = false;
+     }
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-button";
+    deleteButton.textContent = "Delete Application";
+
+    deleteButton.addEventListener("click",async()=>{
+
+     if(!isAdmin()) return showMessage("Administrator login required.",true);
+
+     if(!confirm("Permanently delete this adoption application?")) return;
+
+     deleteButton.disabled = true;
+
+     try{
+      await deleteDoc(doc(db,"applications",id));
+      showMessage("Application deleted successfully.");
+     }catch(error){
+      showMessage("Could not delete application: "+error.message,true);
+      deleteButton.disabled = false;
+     }
+    });
+
+    actions.append(statusSelect,updateButton,deleteButton);
+    card.append(title,status,date,details,statusLabel,actions);
+    applicationList.appendChild(card);
+   });
+  },
+  error=>{
+   console.error("Application loading error:",error);
+   applicationList.textContent =
+    "Could not load applications. Check Firestore security rules and administrator login.";
+   showMessage("Application loading error: "+error.message,true);
+  }
+ );
 }
 
 </script>
-
 </body>
 </html>
