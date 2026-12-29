@@ -1,1324 +1,284 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Happy Tails | Whippet & Italian Greyhound Puppies</title>
 <meta name="description" content="Discover Whippets and Italian Greyhounds looking for loving, responsible homes at Happy Tails. Browse available dogs and apply for adoption.">
 <meta name="theme-color" content="#0756a5">
-
 <style>
 *{box-sizing:border-box;scroll-behavior:smooth}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#fff;
-  color:#263445;
-  line-height:1.5;
-}
-
-header{
-  background:linear-gradient(135deg,#064782,#0872ce);
-  color:white;
-  text-align:center;
-  padding:30px 15px;
-}
-
-header h1{
-  margin:0;
-  font-size:32px;
-  letter-spacing:.3px;
-}
-
-header p{
-  margin:7px 0 0;
-  font-size:14px;
-  opacity:.95;
-}
-
-.site-nav{
-  background:#064782;
-  padding:13px 10px;
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.site-nav a{
-  color:white;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-}
-
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#263445;line-height:1.5}
+header{background:linear-gradient(135deg,#064782,#0872ce);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:32px;letter-spacing:.3px}
+header p{margin:7px 0 0;font-size:14px;opacity:.95}
+.site-nav{background:#064782;padding:13px 10px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.site-nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
 .site-nav a:hover{text-decoration:underline}
-
-.hero{
-  text-align:center;
-  padding:55px 18px;
-  background:linear-gradient(135deg,#eaf4ff,#f7fbff);
-}
-
-.hero-inner{
-  max-width:760px;
-  margin:auto;
-}
-
-.hero-label{
-  display:inline-block;
-  color:#0756a5;
-  background:white;
-  border:1px solid #dce8f5;
-  border-radius:30px;
-  padding:6px 13px;
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:14px;
-}
-
-.hero h2{
-  color:#0756a5;
-  font-size:34px;
-  line-height:1.2;
-  margin:0 0 15px;
-}
-
-.hero p{
-  max-width:650px;
-  margin:auto;
-  line-height:1.8;
-  font-size:15px;
-  color:#40536a;
-}
-
-.primary-btn,.secondary-btn{
-  display:inline-block;
-  text-decoration:none;
-  border-radius:7px;
-  padding:13px 20px;
-  font-weight:bold;
-  font-size:14px;
-  margin:18px 5px 0;
-  text-align:center;
-}
-
-.primary-btn{
-  background:#0756a5;
-  color:white;
-}
-
-.primary-btn:hover{background:#043e78}
-
-.secondary-btn{
-  background:white;
-  color:#0756a5;
-  border:1px solid #0756a5;
-}
-
-.secondary-btn:hover{background:#f0f6ff}
-
-.trust-strip{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px 25px;
-  padding:15px 10px;
-  background:white;
-  border-bottom:1px solid #e3edf7;
-  color:#40536a;
-  font-size:12px;
-  font-weight:bold;
-  text-align:center;
-}
-
-.category-bar{
-  background:white;
-  padding:13px 10px;
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  white-space:nowrap;
-  border-bottom:1px solid #dce8f5;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.category-btn{
-  border:1px solid #0756a5;
-  background:white;
-  color:#0756a5;
-  padding:10px 15px;
-  border-radius:25px;
-  cursor:pointer;
-  font-size:13px;
-  font-weight:bold;
-  flex-shrink:0;
-}
-
-.category-btn.active,.category-btn:hover{
-  background:#0756a5;
-  color:white;
-}
-
-main{
-  max-width:1200px;
-  margin:auto;
-  padding:25px 12px;
-}
-
-.section-heading{
-  color:#0756a5;
-  margin:10px 0 8px;
-  font-size:24px;
-}
-
-.section-subtitle{
-  color:#64748b;
-  font-size:13px;
-  margin:0 0 20px;
-}
-
-.dog-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-  align-items:start;
-}
-
-.dog-card{
-  background:white;
-  border:1px solid #dce8f5;
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:0 4px 14px rgba(0,65,130,.08);
-  min-width:0;
-  transition:transform .2s,box-shadow .2s;
-}
-
-.dog-card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 7px 18px rgba(0,65,130,.13);
-}
-
-.dog-photo{
-  width:100%;
-  height:220px;
-  object-fit:cover;
-  display:block;
-  background:#eaf4ff;
-}
-
-.dog-info{padding:13px}
-
-.dog-info h3{
-  color:#0756a5;
-  margin:0 0 9px;
-  font-size:18px;
-  overflow-wrap:anywhere;
-}
-
-.dog-info p{
-  margin:6px 0;
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
-
-.fee{
-  color:#0756a5;
-  font-weight:bold;
-  font-size:15px!important;
-}
-
-.status-label{
-  display:inline-block;
-  background:#e8f6ee;
-  color:#187344;
-  padding:4px 9px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:bold;
-  margin:3px 0 7px;
-}
-
-.more-btn{
-  display:block;
-  width:100%;
-  border:1px solid #0756a5;
-  background:white;
-  color:#0756a5;
-  padding:10px 5px;
-  border-radius:6px;
-  margin-top:11px;
-  cursor:pointer;
-  font-weight:bold;
-  font-size:13px;
-}
-
-.more-btn:hover{
-  background:#f0f6ff;
-}
-
-.card-apply{
-  display:block;
-  width:100%;
-  text-align:center;
-  background:#0756a5;
-  color:white;
-  text-decoration:none;
-  padding:10px 5px;
-  border-radius:6px;
-  margin-top:8px;
-  font-size:13px;
-  font-weight:bold;
-}
-
+.hero{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#eaf4ff,#f7fbff)}
+.hero-inner{max-width:760px;margin:auto}
+.hero-label{display:inline-block;color:#0756a5;background:white;border:1px solid #dce8f5;border-radius:30px;padding:6px 13px;font-size:12px;font-weight:bold;margin-bottom:14px}
+.hero h2{color:#0756a5;font-size:34px;line-height:1.2;margin:0 0 15px}
+.hero p{max-width:650px;margin:auto;line-height:1.8;font-size:15px;color:#40536a}
+.primary-btn,.secondary-btn{display:inline-block;text-decoration:none;border-radius:7px;padding:13px 20px;font-weight:bold;font-size:14px;margin:18px 5px 0;text-align:center}
+.primary-btn{background:#0756a5;color:white}.primary-btn:hover{background:#043e78}
+.secondary-btn{background:white;color:#0756a5;border:1px solid #0756a5}.secondary-btn:hover{background:#f0f6ff}
+.trust-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 25px;padding:15px 10px;background:white;border-bottom:1px solid #e3edf7;color:#40536a;font-size:12px;font-weight:bold;text-align:center}
+.category-bar{background:white;padding:13px 10px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #dce8f5;position:sticky;top:0;z-index:10}
+.category-btn{border:1px solid #0756a5;background:white;color:#0756a5;padding:10px 15px;border-radius:25px;cursor:pointer;font-size:13px;font-weight:bold;flex-shrink:0}
+.category-btn.active,.category-btn:hover{background:#0756a5;color:white}
+main{max-width:1200px;margin:auto;padding:25px 12px}
+.section-heading{color:#0756a5;margin:10px 0 8px;font-size:24px}
+.section-subtitle{color:#64748b;font-size:13px;margin:0 0 20px}
+.dog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.dog-card{background:white;border:1px solid #dce8f5;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,65,130,.08);min-width:0;transition:transform .2s,box-shadow .2s}
+.dog-card:hover{transform:translateY(-3px);box-shadow:0 7px 18px rgba(0,65,130,.13)}
+.dog-photo{width:100%;height:220px;object-fit:cover;display:block;background:#eaf4ff}
+.dog-info{padding:13px}.dog-info h3{color:#0756a5;margin:0 0 9px;font-size:18px;overflow-wrap:anywhere}
+.dog-info p{margin:6px 0;font-size:13px;overflow-wrap:anywhere}
+.fee{color:#0756a5;font-weight:bold;font-size:15px!important}
+.status-label{display:inline-block;background:#e8f6ee;color:#187344;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:bold;margin:3px 0 7px}
+.more-btn{display:block;width:100%;border:1px solid #0756a5;background:white;color:#0756a5;padding:10px 5px;border-radius:6px;margin-top:11px;cursor:pointer;font-weight:bold;font-size:13px}
+.more-btn:hover{background:#f0f6ff}
+.card-apply{display:block;width:100%;text-align:center;background:#0756a5;color:white;text-decoration:none;padding:10px 5px;border-radius:6px;margin-top:8px;font-size:13px;font-weight:bold}
 .card-apply:hover{background:#043e78}
-
-.more-info{
-  display:none;
-  border-top:1px solid #dce8f5;
-  margin-top:12px;
-  padding-top:10px;
-  line-height:1.6;
-  font-size:13px;
-}
-
+.more-info{display:none;border-top:1px solid #dce8f5;margin-top:12px;padding-top:10px;line-height:1.6;font-size:13px}
 .more-info.show{display:block}
-
-.more-info a{
-  color:#0756a5;
-  font-weight:bold;
-}
-
-.empty-message{
-  text-align:center;
-  padding:35px 10px;
-  color:#64748b;
-  grid-column:1/-1;
-  font-size:14px;
-}
-
-/* GENERAL SECTIONS */
-
-.content-section{
-  background:#f2f7fd;
-  border:1px solid #e0ebf6;
-  padding:28px 22px;
-  margin-top:32px;
-  border-radius:12px;
-  line-height:1.8;
-  font-size:14px;
-}
-
-.content-section h2{
-  color:#0756a5;
-  margin-top:0;
-  font-size:23px;
-}
-
-.content-section h3{color:#0756a5}
-
-.section-link{
-  color:#0756a5;
-  font-weight:bold;
-}
-
-/* APPLICATION */
-
-.application-section{
-  background:linear-gradient(135deg,#0756a5,#0872ce);
-  color:white;
-  padding:35px 20px;
-  margin-top:32px;
-  border-radius:13px;
-  text-align:center;
-}
-
-.application-section h2{
-  margin-top:0;
-  font-size:25px;
-}
-
-.application-section p{
-  max-width:650px;
-  margin:10px auto;
-  line-height:1.8;
-  font-size:14px;
-}
-
-.application-section .primary-btn{
-  background:white;
-  color:#0756a5;
-}
-
-.application-section .primary-btn:hover{
-  background:#eaf4ff;
-}
-
-/* STORIES */
-
-.story-box{
-  background:white;
-  border:1px solid #dce8f5;
-  padding:22px;
-  border-radius:10px;
-  text-align:center;
-}
-
-/* HEALTH */
-
-.health-list{padding-left:20px}
-.health-list li{margin-bottom:10px}
-
-/* FAQ */
-
-.faq-item{
-  background:white;
-  border:1px solid #dce8f5;
-  border-radius:8px;
-  margin:12px 0;
-  overflow:hidden;
-}
-
-.faq-item summary{
-  padding:15px;
-  color:#0756a5;
-  font-weight:bold;
-  cursor:pointer;
-  font-size:14px;
-}
-
-.faq-answer{
-  padding:0 15px 15px;
-  font-size:14px;
-  line-height:1.7;
-}
-
-/* REVIEWS */
-
-.reviews-section{
-  background:#f4f9ff;
-  border:1px solid #dce8f5;
-  border-radius:13px;
-  padding:28px 20px;
-  margin-top:35px;
-}
-
-.reviews-section h2{
-  color:#0756a5;
-  margin-top:0;
-  font-size:23px;
-}
-
-.reviews-intro{
-  font-size:14px;
-  line-height:1.7;
-  color:#52647a;
-}
-
-.review-form{
-  background:white;
-  border:1px solid #dce8f5;
-  border-radius:10px;
-  padding:20px;
-  margin:20px 0 25px;
-}
-
-.review-form label{
-  display:block;
-  font-weight:bold;
-  font-size:14px;
-  margin:13px 0 7px;
-}
-
-.review-form input,
-.review-form textarea,
-.review-form select{
-  width:100%;
-  padding:12px;
-  border:1px solid #cbd9e8;
-  border-radius:6px;
-  font-size:14px;
-  font-family:Arial,sans-serif;
-}
-
-.review-form textarea{
-  min-height:110px;
-  resize:vertical;
-}
-
-.review-submit{
-  width:100%;
-  background:#0756a5;
-  color:white;
-  border:none;
-  padding:13px;
-  border-radius:6px;
-  margin-top:16px;
-  font-weight:bold;
-  cursor:pointer;
-  font-size:14px;
-}
-
-.review-submit:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-.review-message{
-  font-size:13px;
-  margin-top:12px;
-  line-height:1.5;
-}
-
-.review-list{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-}
-
-.review-card{
-  background:white;
-  border:1px solid #dce8f5;
-  border-radius:10px;
-  padding:17px;
-  min-width:0;
-}
-
-.review-card h3{
-  color:#0756a5;
-  font-size:16px;
-  margin:0 0 7px;
-}
-
-.review-stars{
-  color:#f2a900;
-  font-size:18px;
-  letter-spacing:2px;
-}
-
-.review-text{
-  line-height:1.7;
-  font-size:14px;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-
-.review-date{
-  font-size:11px;
-  color:#718096;
-  margin-top:12px;
-}
-
-/* CONTACT AND FOOTER */
-
-.contact a{
-  color:#0756a5;
-  font-weight:bold;
-  overflow-wrap:anywhere;
-}
-
-footer{
-  background:#064782;
-  color:white;
-  text-align:center;
-  padding:24px 12px;
-  margin-top:35px;
-  font-size:13px;
-}
-
-footer p{margin:7px 0 0}
-
-footer a{
-  color:white;
-}
-
-/* TABLET */
-
-@media(max-width:800px){
-  .dog-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:10px;
-  }
-
-  .dog-photo{height:155px}
-  .dog-info{padding:10px}
-  .dog-info h3{font-size:15px}
-  .dog-info p{font-size:12px}
-}
-
-/* PHONE */
-
+.empty-message{text-align:center;padding:35px 10px;color:#64748b;grid-column:1/-1;font-size:14px}
+.gallery{margin:0 0 10px}
+.gallery-main{width:100%;height:220px;object-fit:cover;display:block;background:#eaf4ff}
+.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 8px;background:#f4f8fc}
+.gallery-controls button{border:1px solid #cbdced;background:white;color:#0756a5;border-radius:5px;padding:5px 9px;cursor:pointer;font-weight:bold}
+.gallery-count{font-size:11px;color:#52647a}
+.gallery-thumbs{display:flex;gap:5px;overflow-x:auto;padding:6px 8px}
+.gallery-thumbs button{border:2px solid transparent;padding:0;background:none;border-radius:5px;flex:0 0 42px;height:38px;overflow:hidden}
+.gallery-thumbs button.active{border-color:#0756a5}
+.gallery-thumbs img{width:100%;height:100%;object-fit:cover}
+.profile-block{border-top:1px solid #e3edf7;padding-top:9px;margin-top:10px}
+.profile-block h4{color:#0756a5;margin:8px 0 4px;font-size:13px}
+.health-row{display:flex;gap:7px;justify-content:space-between;align-items:flex-start;margin:6px 0;padding:7px;background:#f5f8fc;border-radius:6px;font-size:12px}
+.health-row strong{flex:1}
+.health-value{text-align:right;max-width:58%;overflow-wrap:anywhere}
+.health-status{display:inline-block;border-radius:12px;padding:3px 7px;font-weight:bold;font-size:10px;background:#edf1f5;color:#455468}
+.health-status.good{background:#e4f5e9;color:#17683a}
+.health-status.pending{background:#fff1d6;color:#805400}
+.record-link{display:block;margin:6px 0;color:#0756a5;font-weight:bold;overflow-wrap:anywhere}
+.content-section{background:#f2f7fd;border:1px solid #e0ebf6;padding:28px 22px;margin-top:32px;border-radius:12px;line-height:1.8;font-size:14px}
+.content-section h2{color:#0756a5;margin-top:0;font-size:23px}.content-section h3{color:#0756a5}
+.section-link{color:#0756a5;font-weight:bold}
+.application-section{background:linear-gradient(135deg,#0756a5,#0872ce);color:white;padding:35px 20px;margin-top:32px;border-radius:13px;text-align:center}
+.application-section h2{margin-top:0;font-size:25px}
+.application-section p{max-width:650px;margin:10px auto;line-height:1.8;font-size:14px}
+.application-section .primary-btn{background:white;color:#0756a5}.application-section .primary-btn:hover{background:#eaf4ff}
+.story-box{background:white;border:1px solid #dce8f5;padding:22px;border-radius:10px;text-align:center}
+.health-list{padding-left:20px}.health-list li{margin-bottom:10px}
+.faq-item{background:white;border:1px solid #dce8f5;border-radius:8px;margin:12px 0;overflow:hidden}
+.faq-item summary{padding:15px;color:#0756a5;font-weight:bold;cursor:pointer;font-size:14px}
+.faq-answer{padding:0 15px 15px;font-size:14px;line-height:1.7}
+.reviews-section{background:#f4f9ff;border:1px solid #dce8f5;border-radius:13px;padding:28px 20px;margin-top:35px}
+.reviews-section h2{color:#0756a5;margin-top:0;font-size:23px}
+.reviews-intro{font-size:14px;line-height:1.7;color:#52647a}
+.review-form{background:white;border:1px solid #dce8f5;border-radius:10px;padding:20px;margin:20px 0 25px}
+.review-form label{display:block;font-weight:bold;font-size:14px;margin:13px 0 7px}
+.review-form input,.review-form textarea,.review-form select{width:100%;padding:12px;border:1px solid #cbd9e8;border-radius:6px;font-size:14px;font-family:Arial,sans-serif}
+.review-form textarea{min-height:110px;resize:vertical}
+.review-submit{width:100%;background:#0756a5;color:white;border:none;padding:13px;border-radius:6px;margin-top:16px;font-weight:bold;cursor:pointer;font-size:14px}
+.review-submit:disabled{opacity:.6;cursor:not-allowed}
+.review-message{font-size:13px;margin-top:12px;line-height:1.5}
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.review-card{background:white;border:1px solid #dce8f5;border-radius:10px;padding:17px;min-width:0}
+.review-card h3{color:#0756a5;font-size:16px;margin:0 0 7px}
+.review-stars{color:#f2a900;font-size:18px;letter-spacing:2px}
+.review-text{line-height:1.7;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.review-date{font-size:11px;color:#718096;margin-top:12px}
+.contact a{color:#0756a5;font-weight:bold;overflow-wrap:anywhere}
+footer{background:#064782;color:white;text-align:center;padding:24px 12px;margin-top:35px;font-size:13px}
+footer p{margin:7px 0 0}footer a{color:white}
+@media(max-width:800px){.dog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dog-photo,.gallery-main{height:155px}.dog-info{padding:10px}.dog-info h3{font-size:15px}.dog-info p{font-size:12px}}
 @media(max-width:520px){
-  header{padding:22px 10px}
-  header h1{font-size:25px}
-
-  .hero{padding:38px 12px}
-  .hero h2{font-size:25px}
-  .hero p{font-size:13px}
-
-  .trust-strip{
-    gap:9px 13px;
-    font-size:10px;
-  }
-
-  main{padding:17px 7px}
-
-  .dog-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:7px;
-  }
-
-  .dog-photo{height:115px}
-  .dog-info{padding:7px 5px}
-  .dog-info h3{
-    font-size:12px;
-    margin-bottom:5px;
-  }
-
-  .dog-info p{
-    font-size:10px;
-    margin:4px 0;
-  }
-
-  .fee{font-size:10px!important}
-
-  .status-label{
-    font-size:9px;
-    padding:3px 5px;
-  }
-
-  .more-btn,.card-apply{
-    font-size:10px;
-    padding:9px 2px;
-    margin-top:7px;
-  }
-
-  .more-info{font-size:10px}
-  .section-heading{font-size:20px}
-  .hero h2{font-size:23px}
-  .reviews-section{padding:18px 10px}
-  .review-list{grid-template-columns:1fr}
-  .site-nav{gap:11px;padding:12px 7px}
-  .site-nav a{font-size:11px}
-  .content-section{padding:21px 13px}
-  .application-section{padding:26px 13px}
-  .application-section h2{font-size:21px}
+ header{padding:22px 10px}header h1{font-size:25px}
+ .hero{padding:38px 12px}.hero h2{font-size:25px}.hero p{font-size:13px}
+ .trust-strip{gap:9px 13px;font-size:10px}main{padding:17px 7px}
+ .dog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .dog-photo,.gallery-main{height:115px}.dog-info{padding:7px 5px}
+ .dog-info h3{font-size:12px;margin-bottom:5px}.dog-info p{font-size:10px;margin:4px 0}
+ .fee{font-size:10px!important}.status-label{font-size:9px;padding:3px 5px}
+ .more-btn,.card-apply{font-size:10px;padding:9px 2px;margin-top:7px}
+ .more-info{font-size:10px}.section-heading{font-size:20px}.hero h2{font-size:23px}
+ .reviews-section{padding:18px 10px}.review-list{grid-template-columns:1fr}
+ .site-nav{gap:11px;padding:12px 7px}.site-nav a{font-size:11px}
+ .content-section{padding:21px 13px}.application-section{padding:26px 13px}
+ .application-section h2{font-size:21px}.gallery-controls button{font-size:10px;padding:4px 6px}
+ .gallery-count{font-size:9px}.gallery-thumbs button{flex-basis:30px;height:28px}
+ .health-row{font-size:10px;padding:5px}.health-status{font-size:9px}
 }
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>Happy Tails</h1>
-  <p>Whippet & Italian Greyhound Adoption</p>
-</header>
-
+<header><h1>Happy Tails</h1><p>Whippet & Italian Greyhound Adoption</p></header>
 <nav class="site-nav">
-  <a href="#home">Home</a>
-  <a href="#availableDogs">Available Dogs</a>
-  <a href="#apply">Apply to Adopt</a>
-  <a href="#stories">Adoption Stories</a>
-  <a href="#about">About Us</a>
-  <a href="#faq">FAQ</a>
-  <a href="#contact">Contact Us</a>
+<a href="#home">Home</a><a href="#availableDogs">Available Dogs</a><a href="#apply">Apply to Adopt</a>
+<a href="#stories">Adoption Stories</a><a href="#about">About Us</a><a href="#faq">FAQ</a><a href="#contact">Contact Us</a>
 </nav>
-
-<section class="hero" id="home">
-  <div class="hero-inner">
-    <span class="hero-label">WELCOME TO HAPPY TAILS</span>
-
-    <h2>Find Your New Best Friend</h2>
-
-    <p>
-      Discover loving Whippets and Italian Greyhounds looking
-      for caring, responsible homes. Browse our available dogs,
-      learn about each companion, and take the next step toward adoption.
-    </p>
-
-    <a class="primary-btn" href="/application.html">
-      Apply for Adoption
-    </a>
-
-    <a class="secondary-btn" href="#availableDogs">
-      View Available Dogs
-    </a>
-  </div>
-</section>
-
-<div class="trust-strip">
-  <span>♥ Responsible Adoption</span>
-  <span>♥ Individual Dog Information</span>
-  <span>♥ Loving Forever Homes</span>
-</div>
-
+<section class="hero" id="home"><div class="hero-inner">
+<span class="hero-label">WELCOME TO HAPPY TAILS</span><h2>Find Your New Best Friend</h2>
+<p>Discover loving Whippets and Italian Greyhounds looking for caring, responsible homes. Browse our available dogs, learn about each companion, and take the next step toward adoption.</p>
+<a class="primary-btn" href="/application.html">Apply for Adoption</a><a class="secondary-btn" href="#availableDogs">View Available Dogs</a>
+</div></section>
+<div class="trust-strip"><span>♥ Responsible Adoption</span><span>♥ Individual Dog Information</span><span>♥ Loving Forever Homes</span></div>
 <nav class="category-bar" id="categoryBar">
-  <button class="category-btn active" data-category="All Posts">All Posts</button>
-  <button class="category-btn" data-category="Whippet">Whippet</button>
-  <button class="category-btn" data-category="Italian Greyhound">Italian Greyhound</button>
-  <button class="category-btn" data-category="Greyhound">Greyhound</button>
-  <button class="category-btn" data-category="Retired Greyhound">Retired Greyhound</button>
+<button class="category-btn active" data-category="All Posts">All Posts</button>
+<button class="category-btn" data-category="Whippet">Whippet</button>
+<button class="category-btn" data-category="Italian Greyhound">Italian Greyhound</button>
+<button class="category-btn" data-category="Greyhound">Greyhound</button>
+<button class="category-btn" data-category="Retired Greyhound">Retired Greyhound</button>
 </nav>
-
 <main>
-
-<section id="availableDogs">
-  <h2 class="section-heading" id="sectionHeading">All Available Dogs</h2>
-  <p class="section-subtitle">
-    Browse our current listings and select a dog to learn more.
-  </p>
-
-  <div class="dog-grid" id="dogGrid">
-    <div class="empty-message">Loading available dogs...</div>
-  </div>
+<section id="availableDogs"><h2 class="section-heading" id="sectionHeading">All Available Dogs</h2>
+<p class="section-subtitle">Browse our current listings and select a dog to learn more.</p>
+<div class="dog-grid" id="dogGrid"><div class="empty-message">Loading available dogs...</div></div></section>
+<section class="application-section" id="apply"><h2>Ready to Welcome a New Best Friend?</h2>
+<p>Have you found a dog that has captured your heart? Take the next step by completing our adoption application. We look forward to learning more about you and your home.</p>
+<a class="primary-btn" href="/application.html">Complete Adoption Application</a>
+<p>Please provide accurate information so we can understand the home and care you can offer.</p></section>
+<section class="content-section" id="stories"><h2>Happy Adoption Stories</h2>
+<p>Every adoption is the beginning of a special relationship. We love seeing dogs settle into their new homes and become cherished members of their families.</p>
+<div class="story-box"><h3>Every Happy Tail Has a Story ♥</h3>
+<p>We look forward to sharing genuine adoption stories, family experiences, and happy moments from dogs who have found their forever homes.</p>
+<p>Adopted a dog from Happy Tails? Share your experience through our Customer Reviews section.</p>
+<a class="primary-btn" href="#customerReviews">Share Your Experience</a></div></section>
+<section class="content-section" id="health"><h2>Health & Care Information</h2>
+<p>Each dog's profile displays the health information and veterinary records currently available. Items marked "Not yet tested," "Not yet done," or "Unknown" should not be understood as completed or cleared.</p>
+<h3>Before Adoption</h3><ul class="health-list">
+<li>Review the individual dog's available veterinary records and ask questions about any outstanding care.</li>
+<li>Discuss vaccination and parasite-prevention schedules with a veterinarian.</li>
+<li>Ask about known health concerns, medication, diet, and recommended follow-up care.</li>
+<li>Arrange ongoing veterinary care and provide safe exercise, suitable nutrition, and a comfortable home.</li>
+</ul><p>Veterinary records are provided only when available. Please consult a qualified veterinarian for medical advice.</p></section>
+<section class="content-section" id="faq"><h2>Frequently Asked Questions</h2><p>Here are answers to some common questions about adopting a dog from Happy Tails.</p>
+<details class="faq-item"><summary>How do I apply to adopt a dog?</summary><div class="faq-answer">Browse our available dogs and complete the adoption application using our Apply for Adoption button.</div></details>
+<details class="faq-item"><summary>Can I enquire about a particular dog?</summary><div class="faq-answer">Yes. Use the Enquire About This Dog link on an individual listing to contact our adoption team by email.</div></details>
+<details class="faq-item"><summary>What information is provided about each dog?</summary><div class="faq-answer">Each profile displays the information entered for that individual dog, including photos, personality, care details, health status, available records, and adoption fee.</div></details>
+<details class="faq-item"><summary>What does "Not yet tested" mean?</summary><div class="faq-answer">It means the relevant test or examination has not been completed or confirmed. It is not a statement that the dog passed the test or has no health concern.</div></details>
+<details class="faq-item"><summary>Can I ask about veterinary records?</summary><div class="faq-answer">Yes. Ask our team about available veterinary records, vaccination history, examinations, and any outstanding care.</div></details>
+<details class="faq-item"><summary>How much are the adoption fees?</summary><div class="faq-answer">The individual listing displays the adoption fee entered by our team. Please confirm the fee and any applicable adoption details with us.</div></details>
+<details class="faq-item"><summary>How can I contact Happy Tails?</summary><div class="faq-answer">Email our adoption team at happytailsadoptionteam@gmail.com.</div></details>
+<details class="faq-item"><summary>Can I read other adopters' experiences?</summary><div class="faq-answer">Yes. Visit our Customer Reviews section to read submitted feedback and share your own experience.</div></details>
 </section>
-
-<section class="application-section" id="apply">
-  <h2>Ready to Welcome a New Best Friend?</h2>
-
-  <p>
-    Have you found a dog that has captured your heart?
-    Take the next step by completing our adoption application.
-    We look forward to learning more about you and your home.
-  </p>
-
-  <a class="primary-btn" href="/application.html">
-    Complete Adoption Application
-  </a>
-
-  <p>
-    Please provide accurate information so we can understand
-    the home and care you can offer.
-  </p>
+<section class="content-section" id="about"><h2>About Happy Tails</h2>
+<p>Welcome to Happy Tails, where we believe every dog deserves a loving and responsible home.</p>
+<p>Our website connects prospective adopters with Whippets and Italian Greyhounds looking for caring families. We aim to make discovering, learning about, and enquiring about available dogs a simple experience.</p>
+<p>We believe responsible adoption starts with transparency, accurate information, patience, and a genuine commitment to the long-term well-being of every dog.</p>
+<p>Our hope is that every adoption leads to a lifetime of companionship, happiness, and unconditional love.</p></section>
+<section class="reviews-section" id="customerReviews"><h2>Customer Reviews</h2>
+<p class="reviews-intro">Have you adopted a dog from Happy Tails? We would love to hear about your experience. Share your feedback and read what other customers have to say.</p>
+<form class="review-form" id="reviewForm"><h3>Leave a Review</h3>
+<label for="reviewName">Your Name</label><input type="text" id="reviewName" maxlength="60" placeholder="Enter your name" required>
+<label for="reviewRating">Your Rating</label><select id="reviewRating" required><option value="">Select a rating</option><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Very Good</option><option value="3">★★★ - Good</option><option value="2">★★ - Fair</option><option value="1">★ - Poor</option></select>
+<label for="reviewText">Your Review</label><textarea id="reviewText" maxlength="1000" placeholder="Share your experience with Happy Tails..." required></textarea>
+<button type="submit" class="review-submit" id="reviewSubmit">Submit Review</button><div class="review-message" id="reviewMessage" aria-live="polite"></div></form>
+<h3>What Our Customers Say</h3><div class="review-list" id="reviewList"><div class="empty-message">Loading customer reviews...</div></div>
 </section>
-
-<section class="content-section" id="stories">
-  <h2>Happy Adoption Stories</h2>
-
-  <p>
-    Every adoption is the beginning of a special relationship.
-    We love seeing dogs settle into their new homes and become
-    cherished members of their families.
-  </p>
-
-  <div class="story-box">
-    <h3>Every Happy Tail Has a Story ♥</h3>
-
-    <p>
-      We look forward to sharing genuine adoption stories,
-      family experiences, and happy moments from dogs who
-      have found their forever homes.
-    </p>
-
-    <p>
-      Adopted a dog from Happy Tails?
-      Share your experience through our Customer Reviews section.
-    </p>
-
-    <a class="primary-btn" href="#customerReviews">
-      Share Your Experience
-    </a>
-  </div>
-</section>
-
-<section class="content-section" id="health">
-  <h2>Health & Care Information</h2>
-
-  <p>
-    The well-being of every dog is important. We encourage
-    responsible adoption and informed decisions when welcoming
-    a new companion into your family.
-  </p>
-
-  <h3>What to Know Before Adoption</h3>
-
-  <ul class="health-list">
-    <li><strong>Veterinary records:</strong> Ask for the individual dog's available veterinary records and health information.</li>
-    <li><strong>Vaccinations:</strong> Review the dog's vaccination history and discuss outstanding vaccinations with a veterinarian.</li>
-    <li><strong>Health checks:</strong> Understand the dog's known health history and any veterinary recommendations.</li>
-    <li><strong>Nutrition:</strong> Provide appropriate, balanced food and fresh drinking water.</li>
-    <li><strong>Exercise:</strong> Give your dog suitable daily exercise and opportunities to explore safely.</li>
-    <li><strong>Comfort:</strong> Provide a warm, safe sleeping space and plenty of affection.</li>
-    <li><strong>Veterinary care:</strong> Arrange routine veterinary visits and ongoing preventive care.</li>
-  </ul>
-
-  <p>
-    Each dog's health information and veterinary records should
-    be discussed individually during the adoption process.
-  </p>
-</section>
-
-<section class="content-section" id="faq">
-  <h2>Frequently Asked Questions</h2>
-
-  <p>Here are answers to some common questions about adopting a dog from Happy Tails.</p>
-
-  <details class="faq-item">
-    <summary>How do I apply to adopt a dog?</summary>
-    <div class="faq-answer">
-      Browse our available dogs and complete the adoption application using our Apply for Adoption button.
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>Can I enquire about a particular dog?</summary>
-    <div class="faq-answer">
-      Yes. Use the Enquire About This Dog link on an individual listing to contact our adoption team by email.
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>What information is provided about each dog?</summary>
-    <div class="faq-answer">
-      Individual listings provide available information such as breed, age, sex, personality, temperament, health information, and adoption fee.
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>Can I ask about veterinary records?</summary>
-    <div class="faq-answer">
-      Yes. Prospective adopters can ask about vaccination history, veterinary records, health checks, and other available health information.
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>How much are the adoption fees?</summary>
-    <div class="faq-answer">
-      Adoption fees depend on the dog's age and life stage. See our Understanding Our Adoption Fees section below.
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>How can I contact Happy Tails?</summary>
-    <div class="faq-answer">
-      Email our adoption team at happytailsadoptionteam@gmail.com.
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>Can I read other adopters' experiences?</summary>
-    <div class="faq-answer">
-      Yes. Visit our Customer Reviews section to read submitted feedback and share your own experience.
-    </div>
-  </details>
-</section>
-
-<section class="content-section" id="about">
-  <h2>About Happy Tails</h2>
-
-  <p>
-    Welcome to Happy Tails, where we believe every dog deserves
-    a loving and responsible home.
-  </p>
-
-  <p>
-    Our website connects prospective adopters with Whippets
-    and Italian Greyhounds looking for caring families.
-    We aim to make discovering, learning about, and enquiring
-    about available dogs a simple experience.
-  </p>
-
-  <p>
-    We believe responsible adoption starts with transparency,
-    proper information, patience, and a genuine commitment
-    to the long-term well-being of every dog.
-  </p>
-
-  <p>
-    Our hope is that every adoption leads to a lifetime
-    of companionship, happiness, and unconditional love.
-  </p>
-</section>
-
-<section class="reviews-section" id="customerReviews">
-  <h2>Customer Reviews</h2>
-
-  <p class="reviews-intro">
-    Have you adopted a dog from Happy Tails?
-    We would love to hear about your experience.
-    Share your feedback and read what other customers have to say.
-  </p>
-
-  <form class="review-form" id="reviewForm">
-    <h3>Leave a Review</h3>
-
-    <label for="reviewName">Your Name</label>
-    <input type="text" id="reviewName" maxlength="60"
-      placeholder="Enter your name" required>
-
-    <label for="reviewRating">Your Rating</label>
-    <select id="reviewRating" required>
-      <option value="">Select a rating</option>
-      <option value="5">★★★★★ - Excellent</option>
-      <option value="4">★★★★ - Very Good</option>
-      <option value="3">★★★ - Good</option>
-      <option value="2">★★ - Fair</option>
-      <option value="1">★ - Poor</option>
-    </select>
-
-    <label for="reviewText">Your Review</label>
-    <textarea id="reviewText" maxlength="1000"
-      placeholder="Share your experience with Happy Tails..."
-      required></textarea>
-
-    <button type="submit" class="review-submit" id="reviewSubmit">
-      Submit Review
-    </button>
-
-    <div class="review-message" id="reviewMessage" aria-live="polite"></div>
-  </form>
-
-  <h3>What Our Customers Say</h3>
-
-  <div class="review-list" id="reviewList">
-    <div class="empty-message">Loading customer reviews...</div>
-  </div>
-</section>
-
-<section class="content-section" id="fees">
-  <h2>Understanding Our Adoption Fees</h2>
-
-  <p>
-    Adoption fees are based on the dog's age and life stage.
-    The individual listing displays the fee entered by our team.
-  </p>
-
-  <p><strong>10 weeks to under 2 years:</strong> $800</p>
-  <p><strong>2 years to under 5 years:</strong> $650</p>
-  <p><strong>5 years to under 8 years:</strong> $400</p>
-  <p><strong>8 years and above:</strong> $235</p>
-
-  <p>
-    Please confirm the fee and any applicable adoption details
-    with our team before proceeding.
-  </p>
-</section>
-
-<section class="content-section contact" id="contact">
-  <h2>Contact Happy Tails</h2>
-
-  <p>
-    Have questions about a dog, adoption applications,
-    health information, or the adoption process?
-    Our adoption team would love to hear from you.
-  </p>
-
-  <p>
-    <strong>Email:</strong><br>
-    <a href="mailto:happytailsadoptionteam@gmail.com">
-      happytailsadoptionteam@gmail.com
-    </a>
-  </p>
-
-  <a class="primary-btn"
-    href="mailto:happytailsadoptionteam@gmail.com?subject=Happy%20Tails%20Adoption%20Inquiry">
-    Contact Our Adoption Team
-  </a>
-
-  <p>You can also begin your adoption journey using our application form.</p>
-
-  <a class="secondary-btn" href="/application.html">
-    Apply for Adoption
-  </a>
-</section>
-
+<section class="content-section" id="fees"><h2>Understanding Our Adoption Fees</h2>
+<p>Adoption fees are based on the dog's age and life stage. The individual listing displays the fee entered by our team.</p>
+<p><strong>10 weeks to under 2 years:</strong> $800</p><p><strong>2 years to under 5 years:</strong> $650</p><p><strong>5 years to under 8 years:</strong> $400</p><p><strong>8 years and above:</strong> $235</p>
+<p>Please confirm the fee and any applicable adoption details with our team before proceeding.</p></section>
+<section class="content-section contact" id="contact"><h2>Contact Happy Tails</h2>
+<p>Have questions about a dog, adoption applications, health information, or the adoption process? Our adoption team would love to hear from you.</p>
+<p><strong>Email:</strong><br><a href="mailto:happytailsadoptionteam@gmail.com">happytailsadoptionteam@gmail.com</a></p>
+<a class="primary-btn" href="mailto:happytailsadoptionteam@gmail.com?subject=Happy%20Tails%20Adoption%20Inquiry">Contact Our Adoption Team</a>
+<p>You can also begin your adoption journey using our application form.</p><a class="secondary-btn" href="/application.html">Apply for Adoption</a></section>
 </main>
-
-<footer>
-  © 2026 Happy Tails. All rights reserved.
-  <p>Whippet & Italian Greyhound Adoption</p>
-  <p><a href="/application.html">Apply for Adoption</a></p>
-</footer>
-
+<footer>© 2026 Happy Tails. All rights reserved.<p>Whippet & Italian Greyhound Adoption</p><p><a href="/application.html">Apply for Adoption</a></p></footer>
 <script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-  getFirestore,
-  collection,
-  getDocs,
-  addDoc,
-  onSnapshot,
-  query,
-  orderBy,
-  serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBoevm-A9bLXbDdeBUOBUy-Oqpa26MtOFI",
-  authDomain: "puppy-adoption-website-e9dc8.firebaseapp.com",
-  projectId: "puppy-adoption-website-e9dc8",
-  storageBucket: "puppy-adoption-website-e9dc8.firebasestorage.app",
-  messagingSenderId: "327382405780",
-  appId: "1:327382405780:web:c7186a70045fa42d44da81",
-  measurementId: "G-1NJLKD8345"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-const APPLICATION_URL = "/application.html";
-
-const dogGrid = document.getElementById("dogGrid");
-const sectionHeading = document.getElementById("sectionHeading");
-const categoryButtons = document.querySelectorAll(".category-btn");
-
-let allDogs = [];
-let selectedCategory = "All Posts";
-
-function shuffleDogs(dogs) {
-  const shuffled = [...dogs];
-
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-
-  return shuffled;
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,getDocs,addDoc,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBoevm-A9bLXbDdeBUOBUy-Oqpa26MtOFI",authDomain:"puppy-adoption-website-e9dc8.firebaseapp.com",projectId:"puppy-adoption-website-e9dc8",storageBucket:"puppy-adoption-website-e9dc8.firebasestorage.app",messagingSenderId:"327382405780",appId:"1:327382405780:web:c7186a70045fa42d44da81",measurementId:"G-1NJLKD8345"};
+const app=initializeApp(firebaseConfig),db=getFirestore(app),APPLICATION_URL="/application.html";
+const dogGrid=document.getElementById("dogGrid"),sectionHeading=document.getElementById("sectionHeading"),categoryButtons=document.querySelectorAll(".category-btn");
+let allDogs=[],selectedCategory="All Posts";
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function getFee(d){const f=d.adoptionFee??d.fee;if(f!==undefined&&f!==null&&f!==""){const n=Number(f);return Number.isFinite(n)?"$"+n.toLocaleString("en-US"):"Contact Us";}return "Contact Us";}
+function statusClass(v){const s=String(v||"").toLowerCase();if(["completed","up to date","yes","done","examined"].includes(s))return "good";if(s.includes("not yet")||s==="pending"||s==="partially completed")return "pending";return "";}
+function addText(parent,tag,text,className){const el=document.createElement(tag);el.textContent=text||"";if(className)el.className=className;parent.appendChild(el);return el;}
+function buildGallery(dog,name){
+ const urls=Array.isArray(dog.imageUrls)&&dog.imageUrls.length?dog.imageUrls.filter(Boolean):(dog.imageUrl?[dog.imageUrl]:[]);
+ if(!urls.length)return null;
+ const wrap=document.createElement("div");wrap.className="gallery";
+ const main=document.createElement("img");main.className="gallery-main";main.src=urls[0];main.alt=name+" photo 1";main.loading="lazy";wrap.appendChild(main);
+ if(urls.length>1){
+  let current=0;const controls=document.createElement("div");controls.className="gallery-controls";
+  const prev=document.createElement("button");prev.type="button";prev.textContent="‹ Previous";
+  const count=document.createElement("span");count.className="gallery-count";count.textContent="1 of "+urls.length;
+  const next=document.createElement("button");next.type="button";next.textContent="Next ›";
+  const thumbs=document.createElement("div");thumbs.className="gallery-thumbs";
+  const buttons=[];
+  function show(i){current=(i+urls.length)%urls.length;main.src=urls[current];main.alt=name+" photo "+(current+1);count.textContent=(current+1)+" of "+urls.length;buttons.forEach((b,j)=>b.classList.toggle("active",j===current));}
+  prev.addEventListener("click",()=>show(current-1));next.addEventListener("click",()=>show(current+1));
+  urls.forEach((url,i)=>{const b=document.createElement("button");b.type="button";if(i===0)b.classList.add("active");const im=document.createElement("img");im.src=url;im.alt="Thumbnail "+(i+1);im.loading="lazy";b.appendChild(im);b.addEventListener("click",()=>show(i));buttons.push(b);thumbs.appendChild(b);});
+  controls.append(prev,count,next);wrap.append(controls,thumbs);
+ }
+ return wrap;
 }
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
+function addProfileText(container,label,value){if(value){const p=document.createElement("p");const strong=document.createElement("strong");strong.textContent=label+": ";p.append(strong,document.createTextNode(String(value)));container.appendChild(p);}}
+function addHealthRow(container,label,item){
+ if(!item)return;
+ const value=typeof item==="string"?item:(item.status||"Not provided");
+ const note=typeof item==="object"?(item.notes||""):"";
+ const row=document.createElement("div");row.className="health-row";
+ const name=document.createElement("strong");name.textContent=label;
+ const val=document.createElement("div");val.className="health-value";
+ const badge=document.createElement("span");badge.className="health-status "+statusClass(value);badge.textContent=value;val.appendChild(badge);
+ if(note){const n=document.createElement("div");n.textContent=note;n.style.marginTop="4px";val.appendChild(n);}
+ row.append(name,val);container.appendChild(row);
 }
-
-function getFee(dog) {
-  const savedFee =
-    dog.adoptionFee !== undefined &&
-    dog.adoptionFee !== null &&
-    dog.adoptionFee !== ""
-      ? dog.adoptionFee
-      : dog.fee;
-
-  if (savedFee !== undefined && savedFee !== null && savedFee !== "") {
-    const amount = Number(savedFee);
-    const currency = escapeHTML(dog.currency || "$");
-
-    return Number.isFinite(amount)
-      ? currency + amount.toLocaleString("en-US")
-      : "Contact Us";
-  }
-
-  const age = String(dog.age || "").toLowerCase();
-  const number = parseFloat(age);
-
-  if (Number.isNaN(number)) return "Contact Us";
-
-  let months = null;
-
-  if (age.includes("week")) months = number / 4.345;
-  else if (age.includes("month")) months = number;
-  else if (age.includes("year")) months = number * 12;
-
-  if (months === null) return "Contact Us";
-
-  if (months < 24) return "$800";
-  if (months < 60) return "$650";
-  if (months < 96) return "$400";
-
-  return "$235";
+function createDogCard(dog){
+ const name=dog.name||"Available Dog",card=document.createElement("article");card.className="dog-card";
+ const gallery=buildGallery(dog,name);
+ if(gallery)card.appendChild(gallery);else{const placeholder=document.createElement("div");placeholder.className="dog-photo";placeholder.setAttribute("aria-label","No photo available");card.appendChild(placeholder);}
+ const info=document.createElement("div");info.className="dog-info";addText(info,"h3",name);
+ addText(info,"span",dog.status||"Available","status-label");
+ addText(info,"p","Sex: "+(dog.gender||"Not specified"));
+ addText(info,"p","Adoption Fee: "+getFee(dog),"fee");
+ const more=document.createElement("div");more.className="more-info";
+ addProfileText(more,"Breed",dog.breed);addProfileText(more,"Age",dog.age);addProfileText(more,"Location",dog.location);
+ addProfileText(more,"Personality",dog.personality);addProfileText(more,"Temperament",dog.temperament);
+ addProfileText(more,"Energy level",dog.energyLevel);addProfileText(more,"Training",dog.training);
+ addProfileText(more,"Children",dog.childrenCompatibility);addProfileText(more,"Other pets",dog.otherPetsCompatibility);
+ addProfileText(more,"Feeding",dog.feeding);addProfileText(more,"Exercise",dog.exercise);addProfileText(more,"Grooming",dog.grooming);
+ addProfileText(more,"Special care",dog.specialCare);addProfileText(more,"Additional information",dog.description);
+ const health=dog.healthRecords||{};
+ const healthBlock=document.createElement("div");healthBlock.className="profile-block";addText(healthBlock,"h4","Veterinary & Health Information");
+ const healthFields=[["Veterinary examination","vetExam"],["Vaccinations","vaccinations"],["Deworming","deworming"],["Heartworm test","heartworm"],["Fecal test","fecalTest"],["Microchip","microchip"],["Spay / neuter","spayNeuter"],["Known health conditions","healthConditions"],["Dental check","dentalCheck"]];
+ healthFields.forEach(([label,key])=>addHealthRow(healthBlock,label,health[key]));
+ if(!healthFields.some(([,key])=>health[key]))addText(healthBlock,"p","No veterinary details have been entered yet.");
+ more.appendChild(healthBlock);
+ const records=Array.isArray(dog.vetRecords)?dog.vetRecords:[];
+ const recordsBlock=document.createElement("div");recordsBlock.className="profile-block";addText(recordsBlock,"h4","Available Veterinary Records");
+ if(records.length){records.forEach(r=>{if(r&&r.url){const a=document.createElement("a");a.className="record-link";a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="View "+(r.name||"veterinary record");recordsBlock.appendChild(a);}});}
+ else addText(recordsBlock,"p","No documents have been uploaded for this dog.");
+ more.appendChild(recordsBlock);
+ addProfileText(more,"Adoption fee",getFee(dog));
+ const subject=encodeURIComponent("Dog Adoption Inquiry: "+name);
+ const enquiry=document.createElement("p");const link=document.createElement("a");link.href="mailto:happytailsadoptionteam@gmail.com?subject="+subject;link.textContent="Enquire About This Dog";enquiry.appendChild(link);more.appendChild(enquiry);
+ const btn=document.createElement("button");btn.type="button";btn.className="more-btn";btn.textContent="See More";
+ btn.addEventListener("click",()=>{more.classList.toggle("show");btn.textContent=more.classList.contains("show")?"Show Less":"See More";});
+ const apply=document.createElement("a");apply.className="card-apply";apply.href=APPLICATION_URL;apply.textContent="Apply to Adopt";
+ info.append(btn,apply,more);card.appendChild(info);return card;
 }
-
-function createDogCard(dog) {
-  const name = escapeHTML(dog.name || "Available Dog");
-  const breed = escapeHTML(dog.breed || "Not specified");
-  const age = escapeHTML(dog.age || "Not specified");
-  const gender = escapeHTML(dog.gender || "Not specified");
-  const status = escapeHTML(dog.status || "Available");
-  const description = escapeHTML(
-    dog.description || "Contact us for more information."
-  );
-
-  const fee = escapeHTML(getFee(dog));
-  const photo = dog.imageUrl ? escapeHTML(dog.imageUrl) : "";
-
-  const subject = encodeURIComponent(
-    "Dog Adoption Inquiry: " + (dog.name || "Available Dog")
-  );
-
-  const card = document.createElement("article");
-  card.className = "dog-card";
-
-  card.innerHTML = `
-    <img class="dog-photo"
-      src="${photo}"
-      alt="${name}"
-      loading="lazy">
-
-    <div class="dog-info">
-      <h3>${name}</h3>
-
-      <span class="status-label">${status}</span>
-
-      <p><strong>Sex:</strong> ${gender}</p>
-      <p class="fee">Adoption Fee: ${fee}</p>
-
-      <button class="more-btn" type="button">
-        See More
-      </button>
-
-      <a class="card-apply" href="${APPLICATION_URL}">
-        Apply to Adopt
-      </a>
-
-      <div class="more-info">
-        <p><strong>Breed:</strong> ${breed}</p>
-        <p><strong>Age:</strong> ${age}</p>
-        <p><strong>About:</strong> ${description}</p>
-
-        <p>
-          <a href="mailto:happytailsadoptionteam@gmail.com?subject=${subject}">
-            Enquire About This Dog
-          </a>
-        </p>
-      </div>
-    </div>
-  `;
-
-  const img = card.querySelector(".dog-photo");
-
-  img.addEventListener("error", () => {
-    img.style.display = "none";
-  });
-
-  const button = card.querySelector(".more-btn");
-  const moreInfo = card.querySelector(".more-info");
-
-  button.addEventListener("click", () => {
-    moreInfo.classList.toggle("show");
-
-    button.textContent = moreInfo.classList.contains("show")
-      ? "Show Less"
-      : "See More";
-  });
-
-  return card;
+function displayDogs(){
+ dogGrid.replaceChildren();let dogs=selectedCategory==="All Posts"?allDogs:allDogs.filter(d=>String(d.breed||"").trim().toLowerCase()===selectedCategory.toLowerCase());
+ sectionHeading.textContent=selectedCategory==="All Posts"?"All Available Dogs":selectedCategory+" Available Dogs";
+ if(!dogs.length){addText(dogGrid,"div","No available dogs are listed in this category yet. Please check back soon.","empty-message");return;}
+ dogs.forEach(d=>dogGrid.appendChild(createDogCard(d)));
 }
-
-function displayDogs() {
-  dogGrid.innerHTML = "";
-
-  let dogsToShow;
-
-  if (selectedCategory === "All Posts") {
-    dogsToShow = shuffleDogs(allDogs);
-    sectionHeading.textContent = "All Available Dogs";
-  } else {
-    dogsToShow = allDogs.filter(dog =>
-      String(dog.breed || "").trim().toLowerCase() ===
-      selectedCategory.toLowerCase()
-    );
-
-    sectionHeading.textContent =
-      selectedCategory + " Available Dogs";
-  }
-
-  if (dogsToShow.length === 0) {
-    dogGrid.innerHTML = `
-      <div class="empty-message">
-        No available dogs are listed in this category yet.
-        Please check back soon.
-      </div>
-    `;
-    return;
-  }
-
-  dogsToShow.forEach(dog => {
-    dogGrid.appendChild(createDogCard(dog));
-  });
-}
-
-categoryButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    categoryButtons.forEach(item =>
-      item.classList.remove("active")
-    );
-
-    button.classList.add("active");
-    selectedCategory = button.dataset.category;
-
-    displayDogs();
-  });
-});
-
-async function loadDogs() {
-  try {
-    const snapshot = await getDocs(collection(db, "puppies"));
-
-    allDogs = snapshot.docs
-      .map(document => ({
-        id: document.id,
-        ...document.data()
-      }))
-      .filter(dog =>
-        String(dog.status || "Available").toLowerCase() === "available"
-      );
-
-    displayDogs();
-
-  } catch (error) {
-    console.error("Error loading dogs:", error);
-
-    dogGrid.innerHTML = `
-      <div class="empty-message">
-        We could not load the available dogs right now.
-        Please refresh the page and try again.
-      </div>
-    `;
-  }
-}
-
-/* CUSTOMER REVIEWS */
-
-const reviewForm = document.getElementById("reviewForm");
-const reviewName = document.getElementById("reviewName");
-const reviewRating = document.getElementById("reviewRating");
-const reviewText = document.getElementById("reviewText");
-const reviewSubmit = document.getElementById("reviewSubmit");
-const reviewMessage = document.getElementById("reviewMessage");
-const reviewList = document.getElementById("reviewList");
-
-reviewForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const name = reviewName.value.trim();
-  const rating = Number(reviewRating.value);
-  const message = reviewText.value.trim();
-
-  if (!name || !message || rating < 1 || rating > 5) {
-    reviewMessage.textContent = "Please complete all review fields.";
-    reviewMessage.style.color = "#b42318";
-    return;
-  }
-
-  reviewSubmit.disabled = true;
-  reviewSubmit.textContent = "Submitting...";
-  reviewMessage.textContent = "";
-
-  try {
-    await addDoc(collection(db, "reviews"), {
-      name: name,
-      rating: rating,
-      review: message,
-      createdAt: serverTimestamp()
-    });
-
-    reviewForm.reset();
-
-    reviewMessage.textContent =
-      "Thank you! Your review has been submitted successfully.";
-
-    reviewMessage.style.color = "#087443";
-
-  } catch (error) {
-    console.error("Review submission error:", error);
-
-    reviewMessage.textContent =
-      "We could not submit your review. Please try again.";
-
-    reviewMessage.style.color = "#b42318";
-
-  } finally {
-    reviewSubmit.disabled = false;
-    reviewSubmit.textContent = "Submit Review";
-  }
-});
-
-function displayReviews(reviews) {
-  reviewList.innerHTML = "";
-
-  if (reviews.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty-message";
-    empty.textContent =
-      "No customer reviews yet. Be the first to share your experience!";
-
-    reviewList.appendChild(empty);
-    return;
-  }
-
-  reviews.forEach(review => {
-    const card = document.createElement("article");
-    card.className = "review-card";
-
-    const name = document.createElement("h3");
-    name.textContent = review.name || "Customer";
-
-    const stars = document.createElement("div");
-    stars.className = "review-stars";
-
-    const rating = Math.max(
-      0,
-      Math.min(5, Number(review.rating) || 0)
-    );
-
-    stars.textContent =
-      "★".repeat(rating) + "☆".repeat(5 - rating);
-
-    const content = document.createElement("p");
-    content.className = "review-text";
-    content.textContent = review.review || "";
-
-    const date = document.createElement("div");
-    date.className = "review-date";
-
-    if (review.createdAt &&
-        typeof review.createdAt.toDate === "function") {
-      date.textContent =
-        review.createdAt.toDate().toLocaleDateString();
-    } else {
-      date.textContent = "Recently submitted";
-    }
-
-    card.appendChild(name);
-    card.appendChild(stars);
-    card.appendChild(content);
-    card.appendChild(date);
-
-    reviewList.appendChild(card);
-  });
-}
-
-function loadReviews() {
-  const reviewsQuery = query(
-    collection(db, "reviews"),
-    orderBy("createdAt", "desc")
-  );
-
-  onSnapshot(reviewsQuery, (snapshot) => {
-    const reviews = snapshot.docs.map(document => ({
-      id: document.id,
-      ...document.data()
-    }));
-
-    displayReviews(reviews);
-
-  }, (error) => {
-    console.error("Error loading reviews:", error);
-
-    reviewList.textContent =
-      "Customer reviews could not be loaded right now.";
-  });
-}
-
-loadDogs();
-loadReviews();
-
+categoryButtons.forEach(b=>b.addEventListener("click",()=>{categoryButtons.forEach(x=>x.classList.remove("active"));b.classList.add("active");selectedCategory=b.dataset.category;displayDogs();}));
+async function loadDogs(){try{const snap=await getDocs(collection(db,"puppies"));allDogs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(d=>String(d.status||"Available").toLowerCase()==="available");displayDogs();}catch(e){console.error(e);dogGrid.textContent="We could not load available dogs. Please refresh and try again.";}}
+const reviewForm=document.getElementById("reviewForm"),reviewName=document.getElementById("reviewName"),reviewRating=document.getElementById("reviewRating"),reviewText=document.getElementById("reviewText"),reviewSubmit=document.getElementById("reviewSubmit"),reviewMessage=document.getElementById("reviewMessage"),reviewList=document.getElementById("reviewList");
+reviewForm.addEventListener("submit",async e=>{e.preventDefault();const name=reviewName.value.trim(),rating=Number(reviewRating.value),review=reviewText.value.trim();if(!name||!review||rating<1||rating>5){reviewMessage.textContent="Please complete all review fields.";reviewMessage.style.color="#b42318";return;}reviewSubmit.disabled=true;reviewSubmit.textContent="Submitting...";try{await addDoc(collection(db,"reviews"),{name,rating,review,createdAt:serverTimestamp()});reviewForm.reset();reviewMessage.textContent="Thank you! Your review has been submitted successfully.";reviewMessage.style.color="#087443";}catch(e){console.error(e);reviewMessage.textContent="We could not submit your review. Please try again.";reviewMessage.style.color="#b42318";}finally{reviewSubmit.disabled=false;reviewSubmit.textContent="Submit Review";}});
+function displayReviews(reviews){reviewList.replaceChildren();if(!reviews.length){addText(reviewList,"div","No customer reviews yet. Be the first to share your experience!","empty-message");return;}reviews.forEach(r=>{const c=document.createElement("article");c.className="review-card";addText(c,"h3",r.name||"Customer");const stars=addText(c,"div","★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))+"☆".repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0))),"review-stars");addText(c,"p",r.review||"","review-text");const date=r.createdAt?.toDate?r.createdAt.toDate().toLocaleDateString():"Recently submitted";addText(c,"div",date,"review-date");reviewList.appendChild(c);});}
+function loadReviews(){const q=query(collection(db,"reviews"),orderBy("createdAt","desc"));onSnapshot(q,s=>displayReviews(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.error(e);reviewList.textContent="Customer reviews could not be loaded right now.";});}
+loadDogs();loadReviews();
 </script>
-
 </body>
 </html>
