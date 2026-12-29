@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Happy Tails | Whippet & Italian Greyhound Puppies</title>
-<meta name="description" content="Discover Whippets and Italian Greyhounds looking for loving, responsible homes at Happy Tails. Learn about adoption and apply today.">
+<meta name="description" content="Discover Whippets and Italian Greyhounds looking for loving, responsible homes at Happy Tails. Browse available dogs and apply for adoption.">
+<meta name="theme-color" content="#0756a5">
 
 <style>
 *{box-sizing:border-box;scroll-behavior:smooth}
@@ -16,24 +17,34 @@ body{
   font-family:Arial,sans-serif;
   background:#fff;
   color:#263445;
+  line-height:1.5;
 }
 
 header{
-  background:#0756a5;
+  background:linear-gradient(135deg,#064782,#0872ce);
   color:white;
   text-align:center;
-  padding:25px 10px;
+  padding:30px 15px;
 }
 
-header h1{margin:0;font-size:28px}
-header p{margin:8px 0 0;font-size:14px}
+header h1{
+  margin:0;
+  font-size:32px;
+  letter-spacing:.3px;
+}
+
+header p{
+  margin:7px 0 0;
+  font-size:14px;
+  opacity:.95;
+}
 
 .site-nav{
   background:#064782;
-  padding:12px 10px;
+  padding:13px 10px;
   display:flex;
   justify-content:center;
-  gap:18px;
+  gap:20px;
   flex-wrap:wrap;
 }
 
@@ -48,31 +59,51 @@ header p{margin:8px 0 0;font-size:14px}
 
 .hero{
   text-align:center;
-  padding:35px 15px;
-  background:#eaf4ff;
+  padding:55px 18px;
+  background:linear-gradient(135deg,#eaf4ff,#f7fbff);
+}
+
+.hero-inner{
+  max-width:760px;
+  margin:auto;
+}
+
+.hero-label{
+  display:inline-block;
+  color:#0756a5;
+  background:white;
+  border:1px solid #dce8f5;
+  border-radius:30px;
+  padding:6px 13px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:14px;
 }
 
 .hero h2{
   color:#0756a5;
-  font-size:26px;
-  margin:0 0 12px;
+  font-size:34px;
+  line-height:1.2;
+  margin:0 0 15px;
 }
 
 .hero p{
   max-width:650px;
   margin:auto;
-  line-height:1.7;
-  font-size:14px;
+  line-height:1.8;
+  font-size:15px;
+  color:#40536a;
 }
 
 .primary-btn,.secondary-btn{
   display:inline-block;
   text-decoration:none;
-  border-radius:6px;
+  border-radius:7px;
   padding:13px 20px;
   font-weight:bold;
   font-size:14px;
-  margin:15px 5px 0;
+  margin:18px 5px 0;
+  text-align:center;
 }
 
 .primary-btn{
@@ -80,14 +111,29 @@ header p{margin:8px 0 0;font-size:14px}
   color:white;
 }
 
+.primary-btn:hover{background:#043e78}
+
 .secondary-btn{
   background:white;
   color:#0756a5;
   border:1px solid #0756a5;
 }
 
-.primary-btn:hover{background:#043e78}
 .secondary-btn:hover{background:#f0f6ff}
+
+.trust-strip{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px 25px;
+  padding:15px 10px;
+  background:white;
+  border-bottom:1px solid #e3edf7;
+  color:#40536a;
+  font-size:12px;
+  font-weight:bold;
+  text-align:center;
+}
 
 .category-bar{
   background:white;
@@ -122,40 +168,52 @@ header p{margin:8px 0 0;font-size:14px}
 main{
   max-width:1200px;
   margin:auto;
-  padding:20px 10px;
+  padding:25px 12px;
 }
 
 .section-heading{
   color:#0756a5;
-  margin:10px 0 18px;
-  font-size:22px;
+  margin:10px 0 8px;
+  font-size:24px;
+}
+
+.section-subtitle{
+  color:#64748b;
+  font-size:13px;
+  margin:0 0 20px;
 }
 
 .dog-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
+  gap:16px;
   align-items:start;
 }
 
 .dog-card{
   background:white;
   border:1px solid #dce8f5;
-  border-radius:9px;
+  border-radius:12px;
   overflow:hidden;
-  box-shadow:0 3px 10px rgba(0,65,130,.09);
+  box-shadow:0 4px 14px rgba(0,65,130,.08);
   min-width:0;
+  transition:transform .2s,box-shadow .2s;
+}
+
+.dog-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 7px 18px rgba(0,65,130,.13);
 }
 
 .dog-photo{
   width:100%;
-  height:210px;
+  height:220px;
   object-fit:cover;
   display:block;
   background:#eaf4ff;
 }
 
-.dog-info{padding:12px}
+.dog-info{padding:13px}
 
 .dog-info h3{
   color:#0756a5;
@@ -176,28 +234,57 @@ main{
   font-size:15px!important;
 }
 
+.status-label{
+  display:inline-block;
+  background:#e8f6ee;
+  color:#187344;
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+  margin:3px 0 7px;
+}
+
 .more-btn{
   display:block;
   width:100%;
-  border:none;
-  background:#0756a5;
-  color:white;
+  border:1px solid #0756a5;
+  background:white;
+  color:#0756a5;
   padding:10px 5px;
-  border-radius:5px;
-  margin-top:12px;
+  border-radius:6px;
+  margin-top:11px;
   cursor:pointer;
   font-weight:bold;
   font-size:13px;
 }
 
-.more-btn:hover{background:#043e78}
+.more-btn:hover{
+  background:#f0f6ff;
+}
+
+.card-apply{
+  display:block;
+  width:100%;
+  text-align:center;
+  background:#0756a5;
+  color:white;
+  text-decoration:none;
+  padding:10px 5px;
+  border-radius:6px;
+  margin-top:8px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.card-apply:hover{background:#043e78}
 
 .more-info{
   display:none;
   border-top:1px solid #dce8f5;
   margin-top:12px;
   padding-top:10px;
-  line-height:1.5;
+  line-height:1.6;
   font-size:13px;
 }
 
@@ -213,22 +300,25 @@ main{
   padding:35px 10px;
   color:#64748b;
   grid-column:1/-1;
+  font-size:14px;
 }
 
 /* GENERAL SECTIONS */
 
 .content-section{
-  background:#eaf4ff;
-  padding:25px 20px;
-  margin-top:30px;
-  border-radius:10px;
-  line-height:1.7;
+  background:#f2f7fd;
+  border:1px solid #e0ebf6;
+  padding:28px 22px;
+  margin-top:32px;
+  border-radius:12px;
+  line-height:1.8;
   font-size:14px;
 }
 
 .content-section h2{
   color:#0756a5;
   margin-top:0;
+  font-size:23px;
 }
 
 .content-section h3{color:#0756a5}
@@ -238,26 +328,26 @@ main{
   font-weight:bold;
 }
 
-/* ADOPTION APPLICATION */
+/* APPLICATION */
 
 .application-section{
-  background:#0756a5;
+  background:linear-gradient(135deg,#0756a5,#0872ce);
   color:white;
-  padding:30px 20px;
-  margin-top:30px;
-  border-radius:12px;
+  padding:35px 20px;
+  margin-top:32px;
+  border-radius:13px;
   text-align:center;
 }
 
 .application-section h2{
   margin-top:0;
-  font-size:24px;
+  font-size:25px;
 }
 
 .application-section p{
   max-width:650px;
   margin:10px auto;
-  line-height:1.7;
+  line-height:1.8;
   font-size:14px;
 }
 
@@ -266,23 +356,24 @@ main{
   color:#0756a5;
 }
 
-/* ADOPTION STORIES */
+.application-section .primary-btn:hover{
+  background:#eaf4ff;
+}
+
+/* STORIES */
 
 .story-box{
   background:white;
   border:1px solid #dce8f5;
-  padding:20px;
-  border-radius:9px;
+  padding:22px;
+  border-radius:10px;
   text-align:center;
 }
 
 /* HEALTH */
 
-.health-list{
-  padding-left:20px;
-}
-
-.health-list li{margin-bottom:9px}
+.health-list{padding-left:20px}
+.health-list li{margin-bottom:10px}
 
 /* FAQ */
 
@@ -308,25 +399,34 @@ main{
   line-height:1.7;
 }
 
-/* CUSTOMER REVIEWS */
+/* REVIEWS */
 
 .reviews-section{
   background:#f4f9ff;
   border:1px solid #dce8f5;
-  border-radius:12px;
-  padding:25px 18px;
+  border-radius:13px;
+  padding:28px 20px;
   margin-top:35px;
 }
 
-.reviews-section h2{color:#0756a5;margin-top:0}
-.reviews-intro{font-size:14px;line-height:1.6}
+.reviews-section h2{
+  color:#0756a5;
+  margin-top:0;
+  font-size:23px;
+}
+
+.reviews-intro{
+  font-size:14px;
+  line-height:1.7;
+  color:#52647a;
+}
 
 .review-form{
   background:white;
   border:1px solid #dce8f5;
   border-radius:10px;
-  padding:18px;
-  margin:20px 0;
+  padding:20px;
+  margin:20px 0 25px;
 }
 
 .review-form label{
@@ -347,7 +447,10 @@ main{
   font-family:Arial,sans-serif;
 }
 
-.review-form textarea{min-height:110px;resize:vertical}
+.review-form textarea{
+  min-height:110px;
+  resize:vertical;
+}
 
 .review-submit{
   width:100%;
@@ -362,9 +465,16 @@ main{
   font-size:14px;
 }
 
-.review-submit:disabled{opacity:.6;cursor:not-allowed}
+.review-submit:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
 
-.review-message{font-size:13px;margin-top:12px;line-height:1.5}
+.review-message{
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.5;
+}
 
 .review-list{
   display:grid;
@@ -375,8 +485,8 @@ main{
 .review-card{
   background:white;
   border:1px solid #dce8f5;
-  border-radius:9px;
-  padding:15px;
+  border-radius:10px;
+  padding:17px;
   min-width:0;
 }
 
@@ -393,15 +503,19 @@ main{
 }
 
 .review-text{
-  line-height:1.6;
+  line-height:1.7;
   font-size:14px;
   overflow-wrap:anywhere;
   white-space:pre-wrap;
 }
 
-.review-date{font-size:11px;color:#718096;margin-top:12px}
+.review-date{
+  font-size:11px;
+  color:#718096;
+  margin-top:12px;
+}
 
-/* FEES AND CONTACT */
+/* CONTACT AND FOOTER */
 
 .contact a{
   color:#0756a5;
@@ -410,39 +524,91 @@ main{
 }
 
 footer{
-  background:#0756a5;
+  background:#064782;
   color:white;
   text-align:center;
-  padding:20px 10px;
-  margin-top:30px;
+  padding:24px 12px;
+  margin-top:35px;
   font-size:13px;
 }
 
+footer p{margin:7px 0 0}
+
+footer a{
+  color:white;
+}
+
+/* TABLET */
+
 @media(max-width:800px){
-  .dog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .dog-photo{height:150px}
-  .dog-info{padding:9px}
+  .dog-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .dog-photo{height:155px}
+  .dog-info{padding:10px}
   .dog-info h3{font-size:15px}
   .dog-info p{font-size:12px}
 }
 
+/* PHONE */
+
 @media(max-width:520px){
-  main{padding:16px 7px}
-  .dog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  header{padding:22px 10px}
+  header h1{font-size:25px}
+
+  .hero{padding:38px 12px}
+  .hero h2{font-size:25px}
+  .hero p{font-size:13px}
+
+  .trust-strip{
+    gap:9px 13px;
+    font-size:10px;
+  }
+
+  main{padding:17px 7px}
+
+  .dog-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+  }
+
   .dog-photo{height:115px}
   .dog-info{padding:7px 5px}
-  .dog-info h3{font-size:12px;margin-bottom:6px}
-  .dog-info p{font-size:10px;margin:5px 0}
-  .fee{font-size:11px!important}
-  .more-btn{font-size:10px;padding:9px 2px;margin-top:8px}
-  .more-info{font-size:11px}
-  .section-heading{font-size:19px}
-  .hero h2{font-size:22px}
-  .reviews-section{padding:17px 10px}
+  .dog-info h3{
+    font-size:12px;
+    margin-bottom:5px;
+  }
+
+  .dog-info p{
+    font-size:10px;
+    margin:4px 0;
+  }
+
+  .fee{font-size:10px!important}
+
+  .status-label{
+    font-size:9px;
+    padding:3px 5px;
+  }
+
+  .more-btn,.card-apply{
+    font-size:10px;
+    padding:9px 2px;
+    margin-top:7px;
+  }
+
+  .more-info{font-size:10px}
+  .section-heading{font-size:20px}
+  .hero h2{font-size:23px}
+  .reviews-section{padding:18px 10px}
   .review-list{grid-template-columns:1fr}
-  .site-nav{gap:12px}
+  .site-nav{gap:11px;padding:12px 7px}
   .site-nav a{font-size:11px}
-  .content-section{padding:20px 13px}
+  .content-section{padding:21px 13px}
+  .application-section{padding:26px 13px}
+  .application-section h2{font-size:21px}
 }
 </style>
 </head>
@@ -456,7 +622,7 @@ footer{
 
 <nav class="site-nav">
   <a href="#home">Home</a>
-  <a href="#availableDogs">Available Puppies</a>
+  <a href="#availableDogs">Available Dogs</a>
   <a href="#apply">Apply to Adopt</a>
   <a href="#stories">Adoption Stories</a>
   <a href="#about">About Us</a>
@@ -465,23 +631,32 @@ footer{
 </nav>
 
 <section class="hero" id="home">
-  <h2>Find Your New Best Friend</h2>
-  <p>
-    Discover loving Whippets and Italian Greyhounds looking for
-    caring, responsible homes. Browse our available dogs and
-    find the perfect companion for your family.
-  </p>
+  <div class="hero-inner">
+    <span class="hero-label">WELCOME TO HAPPY TAILS</span>
 
-  <a class="primary-btn"
-     href="https://applytoadoptwhippetanditaliangreyhoun.netlify.app/"
-     target="_blank" rel="noopener">
-    Apply for Adoption
-  </a>
+    <h2>Find Your New Best Friend</h2>
 
-  <a class="secondary-btn" href="#availableDogs">
-    View Available Dogs
-  </a>
+    <p>
+      Discover loving Whippets and Italian Greyhounds looking
+      for caring, responsible homes. Browse our available dogs,
+      learn about each companion, and take the next step toward adoption.
+    </p>
+
+    <a class="primary-btn" href="/application.html">
+      Apply for Adoption
+    </a>
+
+    <a class="secondary-btn" href="#availableDogs">
+      View Available Dogs
+    </a>
+  </div>
 </section>
+
+<div class="trust-strip">
+  <span>♥ Responsible Adoption</span>
+  <span>♥ Individual Dog Information</span>
+  <span>♥ Loving Forever Homes</span>
+</div>
 
 <nav class="category-bar" id="categoryBar">
   <button class="category-btn active" data-category="All Posts">All Posts</button>
@@ -493,344 +668,272 @@ footer{
 
 <main>
 
-  <!-- AVAILABLE DOGS -->
+<section id="availableDogs">
+  <h2 class="section-heading" id="sectionHeading">All Available Dogs</h2>
+  <p class="section-subtitle">
+    Browse our current listings and select a dog to learn more.
+  </p>
 
-  <section id="availableDogs">
-    <h2 class="section-heading" id="sectionHeading">All Available Dogs</h2>
+  <div class="dog-grid" id="dogGrid">
+    <div class="empty-message">Loading available dogs...</div>
+  </div>
+</section>
 
-    <div class="dog-grid" id="dogGrid">
-      <div class="empty-message">Loading available dogs...</div>
-    </div>
-  </section>
+<section class="application-section" id="apply">
+  <h2>Ready to Welcome a New Best Friend?</h2>
 
-  <!-- APPLY FOR ADOPTION -->
+  <p>
+    Have you found a dog that has captured your heart?
+    Take the next step by completing our adoption application.
+    We look forward to learning more about you and your home.
+  </p>
 
-  <section class="application-section" id="apply">
-    <h2>Ready to Welcome a New Best Friend?</h2>
+  <a class="primary-btn" href="/application.html">
+    Complete Adoption Application
+  </a>
+
+  <p>
+    Please provide accurate information so we can understand
+    the home and care you can offer.
+  </p>
+</section>
+
+<section class="content-section" id="stories">
+  <h2>Happy Adoption Stories</h2>
+
+  <p>
+    Every adoption is the beginning of a special relationship.
+    We love seeing dogs settle into their new homes and become
+    cherished members of their families.
+  </p>
+
+  <div class="story-box">
+    <h3>Every Happy Tail Has a Story ♥</h3>
 
     <p>
-      Have you found a puppy or dog that has captured your heart?
-      Take the next step by completing our adoption application.
-      Our adoption team looks forward to hearing from you.
+      We look forward to sharing genuine adoption stories,
+      family experiences, and happy moments from dogs who
+      have found their forever homes.
     </p>
 
-    <a class="primary-btn"
-       href="https://applytoadoptwhippetanditaliangreyhoun.netlify.app/"
-       target="_blank" rel="noopener">
-      Complete Adoption Application
+    <p>
+      Adopted a dog from Happy Tails?
+      Share your experience through our Customer Reviews section.
+    </p>
+
+    <a class="primary-btn" href="#customerReviews">
+      Share Your Experience
     </a>
+  </div>
+</section>
 
-    <p>
-      Please provide accurate information so we can learn more
-      about your home and the companion you are looking for.
-    </p>
-  </section>
+<section class="content-section" id="health">
+  <h2>Health & Care Information</h2>
 
-  <!-- ADOPTION STORIES -->
+  <p>
+    The well-being of every dog is important. We encourage
+    responsible adoption and informed decisions when welcoming
+    a new companion into your family.
+  </p>
 
-  <section class="content-section" id="stories">
-    <h2>Happy Adoption Stories</h2>
+  <h3>What to Know Before Adoption</h3>
 
-    <p>
-      Every adoption is the beginning of a special relationship.
-      We love seeing our dogs settle into their new homes and
-      become cherished members of their families.
-    </p>
+  <ul class="health-list">
+    <li><strong>Veterinary records:</strong> Ask for the individual dog's available veterinary records and health information.</li>
+    <li><strong>Vaccinations:</strong> Review the dog's vaccination history and discuss outstanding vaccinations with a veterinarian.</li>
+    <li><strong>Health checks:</strong> Understand the dog's known health history and any veterinary recommendations.</li>
+    <li><strong>Nutrition:</strong> Provide appropriate, balanced food and fresh drinking water.</li>
+    <li><strong>Exercise:</strong> Give your dog suitable daily exercise and opportunities to explore safely.</li>
+    <li><strong>Comfort:</strong> Provide a warm, safe sleeping space and plenty of affection.</li>
+    <li><strong>Veterinary care:</strong> Arrange routine veterinary visits and ongoing preventive care.</li>
+  </ul>
 
-    <div class="story-box">
-      <h3>Every Happy Tail Has a Story ❤️</h3>
+  <p>
+    Each dog's health information and veterinary records should
+    be discussed individually during the adoption process.
+  </p>
+</section>
 
-      <p>
-        We look forward to sharing genuine adoption stories,
-        family experiences, and happy moments from dogs who
-        have found their forever homes.
-      </p>
+<section class="content-section" id="faq">
+  <h2>Frequently Asked Questions</h2>
 
-      <p>
-        Adopted a dog from Happy Tails?
-        Share your experience through our Customer Reviews section.
-      </p>
+  <p>Here are answers to some common questions about adopting a dog from Happy Tails.</p>
 
-      <a class="primary-btn" href="#customerReviews">
-        Share Your Experience
-      </a>
+  <details class="faq-item">
+    <summary>How do I apply to adopt a dog?</summary>
+    <div class="faq-answer">
+      Browse our available dogs and complete the adoption application using our Apply for Adoption button.
     </div>
-  </section>
+  </details>
 
-  <!-- HEALTH AND CARE -->
-
-  <section class="content-section" id="health">
-    <h2>Health & Care Information</h2>
-
-    <p>
-      The well-being of every dog is important. We encourage
-      responsible adoption and informed decisions when welcoming
-      a new companion into your family.
-    </p>
-
-    <h3>What to Know Before Adoption</h3>
-
-    <ul class="health-list">
-      <li>
-        <strong>Veterinary records:</strong>
-        Ask for the individual dog's available veterinary records
-        and health information.
-      </li>
-
-      <li>
-        <strong>Vaccinations:</strong>
-        Review the dog's vaccination history and discuss any
-        outstanding vaccinations with a veterinarian.
-      </li>
-
-      <li>
-        <strong>Health checks:</strong>
-        Understand the dog's known health history and any
-        veterinary recommendations.
-      </li>
-
-      <li>
-        <strong>Nutrition:</strong>
-        Provide appropriate, balanced food and fresh drinking water.
-      </li>
-
-      <li>
-        <strong>Exercise:</strong>
-        Give your dog suitable daily exercise, playtime,
-        and opportunities to explore safely.
-      </li>
-
-      <li>
-        <strong>Comfort:</strong>
-        Provide a warm, safe sleeping space and plenty of affection.
-      </li>
-
-      <li>
-        <strong>Regular veterinary care:</strong>
-        Arrange routine veterinary visits and ongoing preventive care.
-      </li>
-    </ul>
-
-    <p>
-      Each dog's health information and veterinary records
-      should be discussed individually during the adoption process.
-    </p>
-  </section>
-
-  <!-- FREQUENTLY ASKED QUESTIONS -->
-
-  <section class="content-section" id="faq">
-    <h2>Frequently Asked Questions</h2>
-
-    <p>
-      Here are answers to some common questions about adopting
-      a dog from Happy Tails.
-    </p>
-
-    <details class="faq-item">
-      <summary>How do I apply to adopt a dog?</summary>
-      <div class="faq-answer">
-        Browse our available dogs, select a companion you are
-        interested in, and complete the adoption application
-        using our Apply for Adoption button.
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Can I enquire about a particular puppy?</summary>
-      <div class="faq-answer">
-        Yes. You can use the Enquire About This Dog link on an
-        individual listing to contact our adoption team by email.
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary>What information is provided about each dog?</summary>
-      <div class="faq-answer">
-        Individual listings provide available information such
-        as breed, age, sex, personality, temperament, health
-        information, and adoption fee.
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Can I ask about veterinary records?</summary>
-      <div class="faq-answer">
-        Yes. Prospective adopters can ask about vaccination
-        history, veterinary records, health checks, and any
-        other available health information for the individual dog.
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary>How much are the adoption fees?</summary>
-      <div class="faq-answer">
-        Adoption fees depend on the dog's age and life stage.
-        Please see our Understanding Our Adoption Fees section
-        below for the current fee schedule.
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary>How can I contact Happy Tails?</summary>
-      <div class="faq-answer">
-        You can email our adoption team at
-        happytailsadoptionteam@gmail.com.
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary>Can I read other adopters' experiences?</summary>
-      <div class="faq-answer">
-        Yes. Visit our Customer Reviews section to read submitted
-        customer feedback and share your own experience.
-      </div>
-    </details>
-  </section>
-
-  <!-- ABOUT US -->
-
-  <section class="content-section" id="about">
-    <h2>About Happy Tails</h2>
-
-    <p>
-      Welcome to Happy Tails, where we believe that every dog
-      deserves a loving and responsible home.
-    </p>
-
-    <p>
-      Our website connects prospective adopters with Whippets
-      and Italian Greyhounds looking for caring families.
-      We aim to make discovering, learning about, and enquiring
-      about available dogs a simple experience.
-    </p>
-
-    <p>
-      We believe responsible adoption starts with transparency,
-      proper information, patience, and a genuine commitment
-      to the long-term well-being of every dog.
-    </p>
-
-    <p>
-      Our hope is that every adoption leads to a lifetime
-      of companionship, happiness, and unconditional love.
-    </p>
-  </section>
-
-  <!-- CUSTOMER REVIEWS: PRESERVED -->
-
-  <section class="reviews-section" id="customerReviews">
-
-    <h2>Customer Reviews</h2>
-
-    <p class="reviews-intro">
-      Have you adopted a dog from Happy Tails?
-      We would love to hear about your experience.
-      Share your feedback and read what other customers have to say.
-    </p>
-
-    <form class="review-form" id="reviewForm">
-
-      <h3>Leave a Review</h3>
-
-      <label for="reviewName">Your Name</label>
-      <input type="text" id="reviewName"
-        maxlength="60" placeholder="Enter your name" required>
-
-      <label for="reviewRating">Your Rating</label>
-      <select id="reviewRating" required>
-        <option value="">Select a rating</option>
-        <option value="5">★★★★★ - Excellent</option>
-        <option value="4">★★★★ - Very Good</option>
-        <option value="3">★★★ - Good</option>
-        <option value="2">★★ - Fair</option>
-        <option value="1">★ - Poor</option>
-      </select>
-
-      <label for="reviewText">Your Review</label>
-      <textarea id="reviewText" maxlength="1000"
-        placeholder="Share your experience with Happy Tails..."
-        required></textarea>
-
-      <button type="submit" class="review-submit" id="reviewSubmit">
-        Submit Review
-      </button>
-
-      <div class="review-message" id="reviewMessage"
-        aria-live="polite"></div>
-
-    </form>
-
-    <h3>What Our Customers Say</h3>
-
-    <div class="review-list" id="reviewList">
-      <div class="empty-message">Loading customer reviews...</div>
+  <details class="faq-item">
+    <summary>Can I enquire about a particular dog?</summary>
+    <div class="faq-answer">
+      Yes. Use the Enquire About This Dog link on an individual listing to contact our adoption team by email.
     </div>
+  </details>
 
-  </section>
+  <details class="faq-item">
+    <summary>What information is provided about each dog?</summary>
+    <div class="faq-answer">
+      Individual listings provide available information such as breed, age, sex, personality, temperament, health information, and adoption fee.
+    </div>
+  </details>
 
-  <!-- ADOPTION FEES -->
+  <details class="faq-item">
+    <summary>Can I ask about veterinary records?</summary>
+    <div class="faq-answer">
+      Yes. Prospective adopters can ask about vaccination history, veterinary records, health checks, and other available health information.
+    </div>
+  </details>
 
-  <section class="content-section" id="fees">
-    <h2>Understanding Our Adoption Fees</h2>
+  <details class="faq-item">
+    <summary>How much are the adoption fees?</summary>
+    <div class="faq-answer">
+      Adoption fees depend on the dog's age and life stage. See our Understanding Our Adoption Fees section below.
+    </div>
+  </details>
 
-    <p>
-      Our adoption fees are based on the dog's age and life stage.
-      Different age groups have different adoption fees.
-    </p>
+  <details class="faq-item">
+    <summary>How can I contact Happy Tails?</summary>
+    <div class="faq-answer">
+      Email our adoption team at happytailsadoptionteam@gmail.com.
+    </div>
+  </details>
 
-    <p><strong>10 weeks to under 2 years:</strong> $800</p>
-    <p><strong>2 years to under 5 years:</strong> $650</p>
-    <p><strong>5 years to under 8 years:</strong> $400</p>
-    <p><strong>8 years and above:</strong> $235</p>
+  <details class="faq-item">
+    <summary>Can I read other adopters' experiences?</summary>
+    <div class="faq-answer">
+      Yes. Visit our Customer Reviews section to read submitted feedback and share your own experience.
+    </div>
+  </details>
+</section>
 
-    <p>
-      Every dog deserves a loving home, regardless of age.
-      Our goal is to support responsible adoption and the care
-      of the dogs.
-    </p>
-  </section>
+<section class="content-section" id="about">
+  <h2>About Happy Tails</h2>
 
-  <!-- CONTACT US -->
+  <p>
+    Welcome to Happy Tails, where we believe every dog deserves
+    a loving and responsible home.
+  </p>
 
-  <section class="content-section contact" id="contact">
-    <h2>Contact Happy Tails</h2>
+  <p>
+    Our website connects prospective adopters with Whippets
+    and Italian Greyhounds looking for caring families.
+    We aim to make discovering, learning about, and enquiring
+    about available dogs a simple experience.
+  </p>
 
-    <p>
-      Have questions about a puppy, adoption applications,
-      health information, or the adoption process?
-      Our adoption team would love to hear from you.
-    </p>
+  <p>
+    We believe responsible adoption starts with transparency,
+    proper information, patience, and a genuine commitment
+    to the long-term well-being of every dog.
+  </p>
 
-    <p>
-      <strong>Email:</strong><br>
-      <a href="mailto:happytailsadoptionteam@gmail.com">
-        happytailsadoptionteam@gmail.com
-      </a>
-    </p>
+  <p>
+    Our hope is that every adoption leads to a lifetime
+    of companionship, happiness, and unconditional love.
+  </p>
+</section>
 
-    <a class="primary-btn"
-       href="mailto:happytailsadoptionteam@gmail.com?subject=Happy%20Tails%20Adoption%20Inquiry">
-      Contact Our Adoption Team
+<section class="reviews-section" id="customerReviews">
+  <h2>Customer Reviews</h2>
+
+  <p class="reviews-intro">
+    Have you adopted a dog from Happy Tails?
+    We would love to hear about your experience.
+    Share your feedback and read what other customers have to say.
+  </p>
+
+  <form class="review-form" id="reviewForm">
+    <h3>Leave a Review</h3>
+
+    <label for="reviewName">Your Name</label>
+    <input type="text" id="reviewName" maxlength="60"
+      placeholder="Enter your name" required>
+
+    <label for="reviewRating">Your Rating</label>
+    <select id="reviewRating" required>
+      <option value="">Select a rating</option>
+      <option value="5">★★★★★ - Excellent</option>
+      <option value="4">★★★★ - Very Good</option>
+      <option value="3">★★★ - Good</option>
+      <option value="2">★★ - Fair</option>
+      <option value="1">★ - Poor</option>
+    </select>
+
+    <label for="reviewText">Your Review</label>
+    <textarea id="reviewText" maxlength="1000"
+      placeholder="Share your experience with Happy Tails..."
+      required></textarea>
+
+    <button type="submit" class="review-submit" id="reviewSubmit">
+      Submit Review
+    </button>
+
+    <div class="review-message" id="reviewMessage" aria-live="polite"></div>
+  </form>
+
+  <h3>What Our Customers Say</h3>
+
+  <div class="review-list" id="reviewList">
+    <div class="empty-message">Loading customer reviews...</div>
+  </div>
+</section>
+
+<section class="content-section" id="fees">
+  <h2>Understanding Our Adoption Fees</h2>
+
+  <p>
+    Adoption fees are based on the dog's age and life stage.
+    The individual listing displays the fee entered by our team.
+  </p>
+
+  <p><strong>10 weeks to under 2 years:</strong> $800</p>
+  <p><strong>2 years to under 5 years:</strong> $650</p>
+  <p><strong>5 years to under 8 years:</strong> $400</p>
+  <p><strong>8 years and above:</strong> $235</p>
+
+  <p>
+    Please confirm the fee and any applicable adoption details
+    with our team before proceeding.
+  </p>
+</section>
+
+<section class="content-section contact" id="contact">
+  <h2>Contact Happy Tails</h2>
+
+  <p>
+    Have questions about a dog, adoption applications,
+    health information, or the adoption process?
+    Our adoption team would love to hear from you.
+  </p>
+
+  <p>
+    <strong>Email:</strong><br>
+    <a href="mailto:happytailsadoptionteam@gmail.com">
+      happytailsadoptionteam@gmail.com
     </a>
+  </p>
 
-    <p>
-      You can also begin your adoption journey using our
-      application form.
-    </p>
+  <a class="primary-btn"
+    href="mailto:happytailsadoptionteam@gmail.com?subject=Happy%20Tails%20Adoption%20Inquiry">
+    Contact Our Adoption Team
+  </a>
 
-    <a class="secondary-btn"
-       href="https://applytoadoptwhippetanditaliangreyhoun.netlify.app/"
-       target="_blank" rel="noopener">
-      Apply for Adoption
-    </a>
-  </section>
+  <p>You can also begin your adoption journey using our application form.</p>
+
+  <a class="secondary-btn" href="/application.html">
+    Apply for Adoption
+  </a>
+</section>
 
 </main>
 
 <footer>
   © 2026 Happy Tails. All rights reserved.
   <p>Whippet & Italian Greyhound Adoption</p>
+  <p><a href="/application.html">Apply for Adoption</a></p>
 </footer>
 
 <script type="module">
@@ -851,7 +954,7 @@ import {
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBoevm-A9LbxbDdeBUOBUy-Oqpa26MtOFI",
+  apiKey: "AIzaSyBoevm-A9bLXbDdeBUOBUy-Oqpa26MtOFI",
   authDomain: "puppy-adoption-website-e9dc8.firebaseapp.com",
   projectId: "puppy-adoption-website-e9dc8",
   storageBucket: "puppy-adoption-website-e9dc8.firebasestorage.app",
@@ -863,8 +966,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const APPLICATION_URL =
-"https://applytoadoptwhippetanditaliangreyhoun.netlify.app/";
+const APPLICATION_URL = "/application.html";
 
 const dogGrid = document.getElementById("dogGrid");
 const sectionHeading = document.getElementById("sectionHeading");
@@ -895,10 +997,19 @@ function escapeHTML(value) {
 }
 
 function getFee(dog) {
-  if (dog.fee !== undefined && dog.fee !== null && dog.fee !== "") {
-    const amount = Number(dog.fee);
+  const savedFee =
+    dog.adoptionFee !== undefined &&
+    dog.adoptionFee !== null &&
+    dog.adoptionFee !== ""
+      ? dog.adoptionFee
+      : dog.fee;
+
+  if (savedFee !== undefined && savedFee !== null && savedFee !== "") {
+    const amount = Number(savedFee);
+    const currency = escapeHTML(dog.currency || "$");
+
     return Number.isFinite(amount)
-      ? "$" + amount.toLocaleString("en-US")
+      ? currency + amount.toLocaleString("en-US")
       : "Contact Us";
   }
 
@@ -951,6 +1062,8 @@ function createDogCard(dog) {
     <div class="dog-info">
       <h3>${name}</h3>
 
+      <span class="status-label">${status}</span>
+
       <p><strong>Sex:</strong> ${gender}</p>
       <p class="fee">Adoption Fee: ${fee}</p>
 
@@ -958,22 +1071,18 @@ function createDogCard(dog) {
         See More
       </button>
 
+      <a class="card-apply" href="${APPLICATION_URL}">
+        Apply to Adopt
+      </a>
+
       <div class="more-info">
         <p><strong>Breed:</strong> ${breed}</p>
         <p><strong>Age:</strong> ${age}</p>
-        <p><strong>Status:</strong> ${status}</p>
         <p><strong>About:</strong> ${description}</p>
 
         <p>
           <a href="mailto:happytailsadoptionteam@gmail.com?subject=${subject}">
             Enquire About This Dog
-          </a>
-        </p>
-
-        <p>
-          <a href="${APPLICATION_URL}"
-             target="_blank" rel="noopener">
-            Apply to Adopt
           </a>
         </p>
       </div>
@@ -1091,8 +1200,7 @@ reviewForm.addEventListener("submit", async (event) => {
   const message = reviewText.value.trim();
 
   if (!name || !message || rating < 1 || rating > 5) {
-    reviewMessage.textContent =
-      "Please complete all review fields.";
+    reviewMessage.textContent = "Please complete all review fields.";
     reviewMessage.style.color = "#b42318";
     return;
   }
